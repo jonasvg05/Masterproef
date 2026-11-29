@@ -7,7 +7,7 @@
 > - `[via key: Auteur (jaar)]` = **secundaire vermelding**: de bron citeert een ander werk. Niet zo citeren in de scriptie zonder het originele werk zelf te lezen (dan is het een snowballing-kandidaat).
 > - Engelse vakterm cursief, met de Nederlandse vertaling die in de scriptie gebruikt wordt.
 >
-> Laatst bijgewerkt: 29 november 2026. Verwerkte bronnen: 57 (`peringa2025uniform`, `houtmeyers2021managing`, `oonk2026databallpy`, `bergkamp2019methodological`, `bareli2024feudal`, `barraclough2022methodological`, `bennett2026talent`, `billen2022careers`, `denhartigh2016dynamic`, `johnston2025take`, `kite2025player`, `lundberg2026evidence`, `pintelon2026aigestuurde`, `davis2024methodology`, `herold2019machine`, `pappalardo2019playerank`, `gregory2022influence`, `fernandez2021framework`, `groom2026machine`, `ju2023tier`, `delaney2018importance`, `llana2022worth`, `martens2021space`, `anzer2021goal`, `andrienko2017visual`, `dick2022receive`, `gilson2026current`, `bekkers2025pressing`, `robberechts2021bayesian`, `bauer2021data`, `wang2024tacticai`, `morin2021individual`, `llana2020right`, `olthof2026perspectives`, `ju2023contextualised`, `spearman2017physics`, `goes2021unlocking`, `decroos2019actions`, `alonsocallejo2022effect`, `mann2025framework`, `shaw2019dynamic`, `olivalozano2020acceleration`, `narizuka2018clustering`, `sonderegger2016challenge`, `giles2020machine`, `delaney2018modelling`, `wu2023new`, `phatak2022context`, `franks2016meta`, `carling2013interpreting`, `denhartigh2018selection`, `baptista2019comparison`, `bradley2011effect`, `lagopenas2012role`, `carling2016match`, `wu2023calculation`, `mortensen2020estimating`).
+> Laatst bijgewerkt: 29 november 2026. Verwerkte bronnen: 58 (`peringa2025uniform`, `houtmeyers2021managing`, `oonk2026databallpy`, `bergkamp2019methodological`, `bareli2024feudal`, `barraclough2022methodological`, `bennett2026talent`, `billen2022careers`, `denhartigh2016dynamic`, `johnston2025take`, `kite2025player`, `lundberg2026evidence`, `pintelon2026aigestuurde`, `davis2024methodology`, `herold2019machine`, `pappalardo2019playerank`, `gregory2022influence`, `fernandez2021framework`, `groom2026machine`, `ju2023tier`, `delaney2018importance`, `llana2022worth`, `martens2021space`, `anzer2021goal`, `andrienko2017visual`, `dick2022receive`, `gilson2026current`, `bekkers2025pressing`, `robberechts2021bayesian`, `bauer2021data`, `wang2024tacticai`, `morin2021individual`, `llana2020right`, `olthof2026perspectives`, `ju2023contextualised`, `spearman2017physics`, `goes2021unlocking`, `decroos2019actions`, `alonsocallejo2022effect`, `mann2025framework`, `shaw2019dynamic`, `olivalozano2020acceleration`, `narizuka2018clustering`, `sonderegger2016challenge`, `giles2020machine`, `delaney2018modelling`, `wu2023new`, `phatak2022context`, `franks2016meta`, `carling2013interpreting`, `denhartigh2018selection`, `baptista2019comparison`, `bradley2011effect`, `lagopenas2012role`, `carling2016match`, `wu2023calculation`, `mortensen2020estimating`, `bradley2018current`).
 
 ---
 
@@ -189,6 +189,21 @@
 - Lager gerangschikte ploegen lopen meer op hoge snelheid (EPL, Serie A); de kampioen van Ligue 1 2010/11 was 9e in totale afstand maar top 3 in goals, balbezit en passes (ongepubliceerd). Fysieke volumes onderscheiden succes niet; techniek en tactiek wel. `carling2013interpreting`
 - High-speed varieert sterk tussen wedstrijden (CV ~16-30%) door speelstijl, formatie, tegenstander en individuele regulering; confounders zoals balspeeltijd, stand, balbezit en wissels worden bij vermoeidheidsanalyses zelden meegenomen. `carling2013interpreting`
 - Voorstel: data individueel interpreteren t.o.v. de fysiologische capaciteit van elke speler (bv. VO2max 60,2-64,8 mL/kg/min binnen 5 centrale middenvelders van één ploeg), en een belastingsindex die macro-data (afstanden) met korte, zware acties combineert. `carling2013interpreting`
+
+**Traditionele vs. geïntegreerde aanpak** `bradley2018current` (IJSPP 2018, commentaar; skim). Voorbeeld uit één EPL-ploeg over drie seizoenen; HI ≥ 21 km/u ≥ 1 s, elke actie manueel gecodeerd naar tactisch doel en zone (vijf positiespecifieke variabelen + 'other').
+
+| Aandeel van de HI-afstand | Centrale verdedigers | Backs | Centrale middenvelders | Flankmiddenvelders | Spitsen |
+|---|---|---|---|---|---|
+| Ruimte/ploegmaats dekken (zonder bal) | 26-31% | 26-31% | 26-31% | 13% | – |
+| Druk zetten / onderscheppen | 16-19% | 14-16% | 16-19% | 14-16% | 23% |
+| Terugspurten | 20% | 15-17% | 15-17% | 15-17% | – |
+| Langs de flank lopen (met bal) | – | 20-24% | – | 20-24% | 11% |
+| Overige specialistische acties | bal over de verdediging 20% | overlap 9% | – | – | door het centrum 32%, in de rug 12%, in de zestien 10% |
+
+- Centrale middenvelders, backs en spitsen liepen elk ~600 m op hoge intensiteit: traditioneel 'vergelijkbaar', geïntegreerd een totaal ander profiel. `bradley2018current`
+- Slechts ~5-10% van de HI-afstand valt wanneer de bal uit het spel is; de auteurs stellen voor dat te vervangen door effectieve speeltijd. `bradley2018current`
+- Toekomst volgens de auteurs: automatisering met (supervised) ML, indeling per spelfase (opbouw, counter, laag/middenblok, tegendruk), een waardescore per actie, en context voor versnellingen. `bradley2018current`
+- Beperkingen: commentaar zonder statistiek, één ploeg, manuele en soms ambigue codering. `bradley2018current`
 
 **Gecontextualiseerde HI-runs per niveau in de Premier League** `ju2023tier` (Biology of Sport 2023; volledig gelezen). 50 EPL-wedstrijden uit 2018/19, 100 ploeg- en 583 spelerobservaties (179 centrale verdedigers, 147 backs, 167 centrale middenvelders, 54 vleugelspelers, 36 centrale aanvallers; enkel volledige wedstrijden op dezelfde positie). HI > 19,8 km/u, ≥ 1 s; elke run manueel gecodeerd naar tactisch doel (27.054 enkelvoudige, 4718 hybride, 3398 'Other'; 350 uur codering; intra-beoordelaar 88%, kappa 0,87). Niveaus volgens eindrangschikking: A = 1-5, B = 6-10, C = 11-15, D = 16-20.
 
@@ -772,6 +787,7 @@ Studie bij **18 scouts** van een Nederlandse profclub (gem. 9.5 jaar ervaring), 
 - Controleer de aanvalsrichting per helft (bv. via de doelman) en ontbrekende `tracking_frame`-kolommen vóór je fysieke metrieken per balbezit berekent `pintelon2026aigestuurde`.
 
 ### Lit. 2.1 / 2.3: Waarom fysieke profielen uit wedstrijddata?
+- **Van 'hoeveel' naar 'waarom':** afstanden per snelheidszone zijn 'blind'; posities met hetzelfde HI-volume (~600 m) kunnen totaal verschillende tactische profielen hebben `bradley2018current`. Profielen moeten dus het tactisch doel, de zone en de fase van de inspanning tonen, zoals `ju2023tier` (manueel) en `llana2022worth` (automatisch op SkillCorner) doen.
 - **Kritische noot:** positieverschillen die in absolute volumes groot lijken, kunnen relatief (t.o.v. de totale afstand) klein zijn, en fysieke volumes onderscheiden succesvolle ploegen niet `carling2013interpreting`. Bekijk profielen daarom zowel absoluut als relatief en, waar mogelijk, t.o.v. de capaciteit van de speler.
 - Fysieke metrieken uit trackingdata van wedstrijden zijn **high-fidelity samples** van het criteriumgedrag, i.p.v. geïsoleerde testen (*signs*); samples voorspellen in de selectiepsychologie beter, zeker in homogene groepen en bij multidimensionale uitkomsten `bergkamp2019methodological`.
 - Verschillende posities vereisen andere taken en vaardigheden: vergelijk spelers binnen positie (sluit aan bij de normalisatie per positie van het RBFA-platform) `bergkamp2019methodological`.
