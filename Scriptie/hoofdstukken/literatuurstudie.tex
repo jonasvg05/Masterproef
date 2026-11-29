@@ -16,6 +16,31 @@
 % Topic A -> OV1
 % Totale afstand, high-speed running, sprints, topsnelheid, acceleraties/deceleraties,
 % richtingsveranderingen, luchtduels. Verschillen per positie en niveau.
+%
+% - \citet{gregory2022influence} (WK vrouwen 2019, 52 wedstrijden, optische tracking 25 Hz):
+%   snelheid, absolute versnelling en tortuositeit per frame, per positie en per spelfase.
+%   Aanvallers en vleugelspelers sprinten vooral in de finishing-fase en wandelen in de
+%   build-up; centrale verdedigers en backs net omgekeerd zonder bal (gem. snelheid centrale
+%   verdediger 1,80 m/s bij opp. build-up vs. 2,67 m/s bij opp. finishing). Centrale
+%   middenvelders zijn het gelijkmatigst. De fysieke eisen van een rol hangen dus sterk af van
+%   de fase: relevant om de eisen per rol te bepalen (OV1). Tortuositeit (hoe krom een loopbaan
+%   is over 3 s) is een kandidaat-maat voor richtingsverandering.
+%
+% - \citet{ju2023tier} (EPL 2018/19, 50 wedstrijden, HI > 19,8 km/u manueel gecodeerd naar
+%   tactisch doel): totale HI-afstand verschilt niet tussen top 5 en de rest (~7100-7800 m),
+%   maar in balbezit loopt de top ~34% meer (3277 vs. ~2440 m, ES 1,4-1,6), vooral 'Move to
+%   Receive/Exploit Space' en 'Run with Ball'. Zonder bal geen verschillen. Ruwe volumes zijn dus
+%   weinig onderscheidend; het tactische doel van de run wel (OV1). Kanttekening: per minuut
+%   effectieve speeltijd verdwijnen de verschillen, en gecontextualiseerde acties variëren sterk
+%   van wedstrijd tot wedstrijd (CV 48% vs. 13% voor HI-afstand).
+%
+% - \citet{llana2022worth} (preprint; SkillCorner broadcast tracking + StatsBomb, ~70% van de
+%   Big-5 2020/21): automatiseert die contextualisering. HI-runs (> 21 km/u) worden gekoppeld aan
+%   balbezit, aanvals- en verdedigingstype, rol per seconde en hun begin- en eindzone t.o.v. het
+%   blok van de tegenstander (inside, wing, back), genormaliseerd per 30 min effectieve speeltijd
+%   in/uit balbezit. Profielen per speler als percentiel binnen de rol (bv. 60-80% van de
+%   HI-runs van wingers in aanval is zonder bal). Zelfde databron als de RBFA: rechtstreeks
+%   sjabloon voor de profielen van OV1 en Taak 3.
 
 \section{Meten van fysieke prestaties}
 \label{sec:lit-meten}
@@ -31,6 +56,10 @@
 %   verlaagt de Brier loss van een xG-model van 0.096 naar 0.082. Relevant omdat fysieke
 %   metrieken per balbezit/fase (normalisatie, Taak 3) en de koppeling mismatch <-> kans (OV3)
 %   een correcte synchronisatie vereisen. Berekent ook afstand in snelheids-/acceleratiezones.
+% - \citet{anzer2021goal} zijn de oorspronkelijke bron van die 1,82 s: op 219 manueel gelabelde
+%   Bundesligaschoten wijken de eventtijdstempels gemiddeld 1,82 (±4,06) s af (tot 20 s), hun
+%   synchronisatie (aftrap uitlijnen, bal binnen 2 m, gewogen afstand tot eventlocatie) maar
+%   0,23 (±0,49) s; 95,9% binnen 0,3 s vs. 28,8% voor de ruwe tijdstempels.
 %
 % Normalisatie, context en betrouwbaarheid:
 % - \citet{davis2024methodology}: indicatoren normaliseren per actie, per 90 min, per balbezit
@@ -39,6 +68,26 @@
 %   four), thuis/uit, veldconditie, stand en tegenstander. Betrouwbaarheid meten door een
 %   indicator over twee helften van de data of opeenvolgende seizoenen te correleren.
 %   Onderbouwt de normalisatiekeuzes van Taak 3 en de stabiliteitstest van OV1.
+%
+% - \citet{gregory2022influence}: spelfase (build-up, progression, finishing, met en zonder
+%   bal; verdedigingslinies via 1D-k-means op de x-coördinaat, K = 3) verklaart veel meer van
+%   de verschillen in snelheid dan de in-game winstkans: Wasserstein-afstand tot 0,79 voor
+%   fasen vs. 0,03-0,05 voor winstkans <= 30% vs. >= 70%. Met miljoenen observaties is elke
+%   Kolmogorov-Smirnov-test significant (p < 0,01), ook bij visueel identieke verdelingen:
+%   effectgroottes (Wasserstein) rapporteren i.p.v. p-waarden.
+%
+% - \citet{herold2019machine}: trackingdata laat kwantitatieve vergelijkingen tussen spelers
+%   toe, maar snelle bewegingen en occlusies tussen spelers maken de data onnauwkeurig;
+%   voorzichtig zijn bij het vergelijken van resultaten tussen trackingsystemen (via Linke et
+%   al., 2018). Relevant voor de keuze en preprocessing van de RBFA-trackingbronnen (Taak 3).
+%
+% Betrouwbaarheid van versnellingsmaten:
+% - \citet{delaney2018importance} (rugby league, 48 profs, GPS 5 en 10 Hz): maten boven
+%   versnellingsdrempels (1/2/3 m/s^2) zijn minder betrouwbaar tussen toestellen (5 Hz: CV tot
+%   27,1%; tijd/afstand bij hoge vertragingen ook bij 10 Hz > 11%), gemiddelde versnelling/
+%   vertraging (Ave Acc/Dec) het meest (CV 1,2-6,5%) en is even gevoelig voor positieverschillen. Piekperiodes van snelheid en
+%   versnelling vallen bij korte vensters niet samen: aparte profieldimensies (OV1). Fabrikanten
+%   zijn niet uitwisselbaar: databronnen niet zomaar mengen. Kanttekening: GPS, geen voetbal.
 
 \section{Spelersprofielen en rolclustering}
 \label{sec:lit-profielen}
@@ -51,6 +100,19 @@
 %   spelersprofiel als nearest-neighbourprobleem over opeenvolgende seizoenen (via Decroos &
 %   Davis, 2019): wordt een speler in seizoen t+1 teruggevonden bij zijn eigen profiel van
 %   seizoen t? Rechtstreeks bruikbaar als stabiliteitstest voor clusters/profielen (OV1).
+%
+% - \citet{herold2019machine}: in het overzicht van ML in voetbal is unsupervised clustering
+%   (k-means, EM, PCA) even vaak gebruikt als supervised classificatie, o.a. om rollen van
+%   spelers per tijdsvenster uit tracking te halen (via Bialkowski et al., 2014). Toepassingen
+%   zijn technisch-tactisch; clustering op fysieke metrieken komt in de review niet voor.
+%
+% - \citet{pappalardo2019playerank} (PlayeRank, Wyscout-eventdata, 31 miljoen events, 21.361
+%   spelers): rollen per speler per wedstrijd via k-means op het zwaartepunt van zijn events;
+%   k = 8 gekozen met de silhouettescore (0,43), hybride rollen via soft clustering, en
+%   versatiliteit als entropie van de rollen over wedstrijden. Clustering op heatmaps gaf
+%   slechtere clusters (silhouette < 0,2). Vergelijkt spelers enkel binnen hun rol. Sjabloon
+%   voor de rol- en profielclustering van Taak 3, maar zonder fysieke of trackingfeatures (door
+%   de auteurs zelf als uitbreiding voorgesteld).
 
 \section{Matchups en mismatches}
 \label{sec:lit-mismatches}
@@ -66,6 +128,40 @@
 %   identiek gemodelleerd. Als verder onderzoek stelt ze gepersonaliseerde pitch control voor
 %   (topsnelheid, versnelling, vermoeidheid per speler uit tracking). Brug OV1 -> OV2: fysieke
 %   profielen als parameters van een duelmodel.
+% - \citet{martens2021space} (54 Bundesligawedstrijden, 25 Hz) doen dat al: ze vervangen de
+%   Gaussische invloed van Fernández & Bornn (2018), met dezelfde vmax voor iedereen, door een
+%   datagedreven bewegingsmodel per speler (waar kan hij na 0,2-5 s geraken, per snelheidsklasse;
+%   Brefeld et al., 2019). Invloedszones worden veel kleiner en realistischer (pitch control op de
+%   plek van een doelpunt 0,57 vs. -0,21); met space quality voorspellen ze beter of een balbezit
+%   in een schot eindigt. Sjabloon voor een duelmismatch: verschil in bereikbare ruimte tussen
+%   aanvaller en verdediger op basis van hun eigen bewegingsmodel (OV2).
+%
+% - \citet{herold2019machine} beschrijven passmodellen die met een bewegingsmodel bepalen hoe
+%   snel een speler een punt bereikt (dominant regions, via Gudmundsson & Wolle, 2014 en Horton
+%   et al., 2015) en ghosting: een gemiddeld verdedigend gedrag leren en vergelijken met de
+%   werkelijke positie (via Le et al., 2017). Bouwstenen voor OV2: bereikbaarheid per speler en
+%   een referentie om afwijkingen in duels te meten.
+%
+% - \citet{fernandez2021framework} definiëren linies operationeel als 'dynamic pressure lines':
+%   complete-linkage clustering (k = 3) van de x-posities van een ploeg per moment, plus het
+%   aantal 'outplayed players' per actie. Met EPV-oppervlakken analyseren ze per formatie van de
+%   tegenstander waar Liverpool in de opbouw voordeel haalt (4-3-3 houdt hen het best buiten het
+%   blok) en per spelerpaar de waarde tussen Silva en zijn ploegmaats. Bruikbaar om linie- en
+%   duelniveau af te bakenen (OV2); spelerspecifieke kenmerken noemen ze zelf als ontbrekend.
+%
+% - \citet{ju2023tier}: fysiek-tactische interacties tussen tegenstanders op ploegniveau:
+%   'Support Play' van de ene ploeg correleert met 'Recovery Run' van de andere (r = 0,6-0,7).
+%   De auteurs stellen zelf voor om individuele duels te onderzoeken (bv. aanvallers vs.
+%   centrale verdedigers van de tegenstander): letterlijk de duelvraag van OV2.
+%
+% Wie dekt wie (marking assignment):
+% - \citet{groom2026machine} (preprint; 14.678 Premier League-corners, 2020/21-2023/24, 25 Hz):
+%   een covariate-dependent Hidden Markov Model leert zonder labels per frame of een verdediger
+%   een aanvaller (mandekking) of een zone dekt, per ploeg en type levering. Overgangen hangen af
+%   van afstand, relatieve snelheid, richting en lengte/gewicht, die ze opnemen 'to capture
+%   physical mismatches' (effect niet gerapporteerd). Daarop rolprofielen (o.a. switch rate) en
+%   rolgeconditioneerde ghosts. Eerste bron die matchups uit tracking afleidt: voorwaarde om een
+%   duelmismatch te meten (OV2); enkel corners, fysieke capaciteit (snelheid, acceleratie) ontbreekt.
 
 \section{Koppeling met wedstrijdgebeurtenissen}
 \label{sec:lit-uitkomst}
@@ -85,6 +181,43 @@
 %   goed doel; gebruik face validity, expertoordeel, betrouwbaarheid en een vooraf
 %   gepubliceerde voorspelling. Uitdagingen voor OV3: credit assignment, counterfactuals en
 %   interventies (coaches passen tactiek aan aan de stand). Splits data op wedstrijd/seizoen.
+% - \citet{herold2019machine} (review ML en aanvalsspel): eventstudies vinden vooral
+%   teampatronen en KPI's die succes voorspellen; trackingstudies zijn procesgericht (xG uit
+%   spatiotemporele context, off-ball scoring opportunity, passwaarde). Kritiek: veel studies
+%   voorspellen enkel de wedstrijduitslag, wat weinig bruikbaar is voor coaches. Argument om
+%   mismatches te koppelen aan kansen binnen een wedstrijd (OV3) i.p.v. aan de uitslag.
+% - \citet{pappalardo2019playerank}: gewichten voor 76 eventfeatures geleerd door met een
+%   lineaire SVM uit de opgetelde spelersvectoren van een ploeg winst vs. geen winst te
+%   voorspellen (AUC 0,89). Winst als proxy voor individuele prestatie; bij gebrek aan ground
+%   truth gevalideerd met scouts: 68% (meerderheid) tot 74% (unaniem) overeenkomst op paren
+%   spelers, hoger naarmate de rangafstand groter is. Opzet bruikbaar voor de expertvalidatie
+%   van profielen en mismatches (Taak 7).
+% - \citet{fernandez2021framework} (633 Premier League-wedstrijden, tracking 10 Hz): expected
+%   possession value EPV = E[volgende goal | trackingsnapshot], opgesplitst in actiekeuze x
+%   verwachte waarde van pass, balvoering en schot (deep learning, SoccerMap voor passoppervlakken).
+%   Alle componenten gekalibreerd (joint EPV: MSE 0,0078, ECE 0,0023), realtime haalbaar.
+%   EPV added per actie is een fijnmazigere uitkomstmaat dan xG alleen: kandidaat om mismatches
+%   te koppelen aan waardeverandering in het bezit (OV3); ECE/reliability plots voor Taak 7.
+% - \citet{groom2026machine}: contrafactische evaluatie van een matchup. De werkelijke positie
+%   van een verdediger wordt vergeleken met 'expected ghosts' die strikt een haalbare aanvaller
+%   dekken (Monte Carlo over de geleerde emissie); Group Coverage Advantage = beste ghost min
+%   werkelijke ontvangstkans. Een menselijke baseline (8 analisten, top-3 23,75%) tegenover
+%   GNN's (~48%) toont hoe je modellen tegenover experts zet (Taak 7). Sjabloon voor OV3:
+%   effect van een duel op een uitkomstmodel meten t.o.v. een realistisch alternatief.
+% - \citet{llana2022worth}: EPV added van een HI-run (EPV 2 s na de piek min EPV bij het begin
+%   van de versnelling) en een OLS-regressie met hoek, afstand en een dummy per speler geven de
+%   gemiddelde waarde die een speler met zijn HI-runs toevoegt. Het xG-verschil van een ploeg
+%   hangt niet duidelijk samen met meer lopen; de speelstijl wel. Eerste koppeling fysieke
+%   inspanning <-> waarde op SkillCorner-data (OV3), maar zonder onzekerheid of validatie.
+% - \citet{martens2021space}: space generation als ontvanger hangt sterk samen met npxG per 90
+%   (r = 0,66), als passer zwakker met xA (r = 0,21). Ze valideren ook met marktwaarde, wat
+%   \citet{davis2024methodology} afraden.
+% - \citet{anzer2021goal} (105.627 Bundesligaschoten, TRACAB 25 Hz): xG met XGBoost op features
+%   uit gesynchroniseerde tracking + events (druk, verdedigers en doelman in de schotlijn,
+%   snelheid van de schutter): AUC 0,823 vs. 0,772 met enkel eventfeatures; goed gekalibreerd
+%   (150 goals vs. 151,6 voorspeld). Expertvalidatie: analisten rangschikken features, coaches
+%   klasseren wedstrijden als (on)verdiend (> 85% overeenkomst). Uitkomstmaat voor OV3 en
+%   sjabloon voor Taak 7; lengte en sprongkracht als voorgestelde features voor kopballen.
 
 \section{Jeugdvoetbal, talentdetectie en ethiek}
 \label{sec:lit-jeugd}
@@ -170,6 +303,14 @@
 % afhankelijkheid, subject consistency), dus groepsgewijs splitsen (walk-forward, per speler,
 % per competitie); Brier-score + reliability diagram wanneer kansen opgeteld of afgetrokken
 % worden; verificatie van het model naast geaggregeerde testmetrieken.
+% Uit \citet{herold2019machine}: vroege ML-studies in voetbal valideerden zelden met een
+% testset en gebruikten kleine samples; aanbevolen zijn grotere samples, train/test-splits,
+% een reproduceerbare methode (code delen, bv. op GitHub), interpreteerbare modellen i.p.v.
+% een black box, en samenwerking tussen computerwetenschappers, sportwetenschappers en
+% analisten.
+% Uit \citet{gregory2022influence}: fysieke metrieken per frame als verdeling bekijken i.p.v.
+% te aggregeren, en verdelingen vergelijken met de Wasserstein-afstand; bij zeer grote
+% steekproeven zegt een significante test weinig over praktische relevantie.
 
 % Voorbeeld van een overzichtstabel:
 % \begin{table}[htbp]
