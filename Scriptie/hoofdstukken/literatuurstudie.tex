@@ -41,6 +41,15 @@
 %   in/uit balbezit. Profielen per speler als percentiel binnen de rol (bv. 60-80% van de
 %   HI-runs van wingers in aanval is zonder bal). Zelfde databron als de RBFA: rechtstreeks
 %   sjabloon voor de profielen van OV1 en Taak 3.
+%
+% Fysieke capaciteit per speler:
+% - \citet{morin2021individual} (13 profvoetballers, GPS 18 Hz, vijf weken training): uit de
+%   hoogste versnellingen per snelheidsvak volgt per speler een bijna perfect lineair
+%   versnelling-snelheidsprofiel (R^2 > 0,984), met A0 = theoretische maximale versnelling
+%   (~7,2-7,7 m/s^2) en S0 = theoretische maximale snelheid (~9,2-9,5 m/s), zonder sprinttest.
+%   Betrouwbaar tussen twee periodes van twee weken (SEM 3,3% voor S0, 5,4% voor A0) en met grote
+%   verschillen tussen spelers. Interpreteerbare capaciteitsmaten voor de profielen (OV1) en
+%   rechtstreeks in te vullen in de time-to-intercept van pitch control en drukmaten (OV2).
 
 \section{Meten van fysieke prestaties}
 \label{sec:lit-meten}
@@ -75,6 +84,12 @@
 %   fasen vs. 0,03-0,05 voor winstkans <= 30% vs. >= 70%. Met miljoenen observaties is elke
 %   Kolmogorov-Smirnov-test significant (p < 0,01), ook bij visueel identieke verdelingen:
 %   effectgroottes (Wasserstein) rapporteren i.p.v. p-waarden.
+% - Het winstkansmodel dat Gregory et al. gebruikten: \citet{robberechts2021bayesian} (top-5,
+%   12.758 trainings- en 1826 testwedstrijden, eventdata): Bayesiaans Poissonmodel voor toekomstige
+%   goals met tijdsafhankelijke coëfficiënten (scoreverschil, Elo, kaarten, kansen, xT, duels).
+%   Goed gekalibreerd, ook op het einde (ECE 0,002 in de laatste 10% vs. 0,10-0,17 voor LR/RF).
+%   Continue contextvariabele (fijner dan de stand) om fysieke profielen of mismatches voor te
+%   corrigeren (Taak 3, OV3).
 %
 % - \citet{herold2019machine}: trackingdata laat kwantitatieve vergelijkingen tussen spelers
 %   toe, maar snelle bewegingen en occlusies tussen spelers maken de data onnauwkeurig;
@@ -122,6 +137,23 @@
 %
 % - Implementaties van pitch control (Fernandez & Bornn, 2018) en pressure zijn beschikbaar in
 %   \citet{oonk2026databallpy}; mogelijke bouwstenen voor mismatches op duel- en linieniveau.
+% - \citet{andrienko2017visual} (enkel abstract en drukdefinitie): druk als relatie tussen een
+%   verdediger en de bal of een tegenstander, met een ovale drukzone gericht naar de dreiging
+%   (9 m vóór, 3 m achter het doel, met experts bepaald); pressing = som van zulke relaties.
+%   De standaard drukmaat (ook in DataBallPy en het xG-model van Anzer & Bauer). Ze hangt enkel
+%   af van afstand en hoek: de drukzone laten afhangen van fysieke profielen is een optie (OV2).
+% - \citet{bekkers2025pressing} (preprint, enkel abstract; open source in unravelsports): druk
+%   per paar verdediger-aanvaller per frame, via de time-to-intercept uit Spearmans pitch
+%   control (snelheid, richting, reactietijd) en een logistische functie; neemt snelheid wel
+%   mee. Dezelfde vmax en reactietijd voor iedereen: met fysieke profielen wordt het een
+%   gepersonaliseerde drukmatrix, een directe kandidaat voor een duelmismatch (OV2).
+% - \citet{bauer2021data} (Bundesliga; 11.108 met experts gedefinieerde en door studenten
+%   gelabelde balverliezen uit 97 wedstrijden, toegepast op 4118 wedstrijden): XGBoost op 134
+%   features detecteert counterpressing (AUC 0,874), veel beter dan regels op basis van druk
+%   (Andrienko-regel 0,568). De snelheid van de heroverende ploeg 2 s na balverlies is een van de
+%   sterkste features: fysieke inzet zit in de kern van dit patroon. Geslaagde counterpressing
+%   (herovering <= 5 s) gaat samen met 6,27% schoten binnen 20 s, mislukte met 6,7% schoten tegen.
+%   Labelbetrouwbaarheid 82% begrenst het model (les voor Taak 7).
 % - \citet{pintelon2026aigestuurde} (masterproef UGent/RBFA, vertrouwelijk: citeren navragen)
 %   gebruikt Spearman-pitch control met time-to-intercept, maar met dezelfde vmax (5,0 m/s) en
 %   reactietijd (0,7 s) voor elke speler: een snelle aanvaller en een trage verdediger worden
@@ -135,6 +167,18 @@
 %   plek van een doelpunt 0,57 vs. -0,21); met space quality voorspellen ze beter of een balbezit
 %   in een schot eindigt. Sjabloon voor een duelmismatch: verschil in bereikbare ruimte tussen
 %   aanvaller en verdediger op basis van hun eigen bewegingsmodel (OV2).
+% - De parameters voor zo'n gepersonaliseerd model kunnen uit het versnelling-snelheidsprofiel
+%   van \citet{morin2021individual} komen: A0 en S0 per speler i.p.v. één vmax en reactietijd
+%   voor iedereen. Een duelmismatch = verschil in AS-profiel tussen aanvaller en verdediger.
+% - \citet{dick2022receive} (58 Bundesligawedstrijden, 38.851 passes): 'Availability' = kans dat
+%   een pass een ploegmaat bereikt zonder onderschept te worden, uit een geleerd balmodel en een
+%   bewegingsmodel (graph recurrent mixture density network) dat per verdediger de kans op
+%   onderschepping geeft. Beter dan een fysicamodel (bereikbaarheid AUC 0,913 vs. 0,892;
+%   Availability AUC 0,870) en beter dan 4 coaches in het voorspellen van de passuitkomst (0,889
+%   vs. 0,729-0,826). Maar: één bewegingsmodel ('the average player') en één lengte (1,9 m) voor
+%   iedereen; individuele waarden noemen de auteurs als uitbreiding. Onderschepping per
+%   verdediger-aanvaller is een duelmaat waar fysieke profielen in kunnen (OV2); de opzet met
+%   coaches is een sjabloon voor de expertvalidatie (Taak 7).
 %
 % - \citet{herold2019machine} beschrijven passmodellen die met een bewegingsmodel bepalen hoe
 %   snel een speler een punt bereikt (dominant regions, via Gudmundsson & Wolle, 2014 en Horton
@@ -162,6 +206,13 @@
 %   physical mismatches' (effect niet gerapporteerd). Daarop rolprofielen (o.a. switch rate) en
 %   rolgeconditioneerde ghosts. Eerste bron die matchups uit tracking afleidt: voorwaarde om een
 %   duelmismatch te meten (OV2); enkel corners, fysieke capaciteit (snelheid, acceleratie) ontbreekt.
+% - \citet{wang2024tacticai} (TacticAI, 7176 Premier League-corners): graph attention network
+%   met spelers als knopen (positie, snelheid, lengte, gewicht) voorspelt de eerste ontvanger
+%   (top-3 0,782) en de schotkans (F1 0,71), zoekt gelijkaardige corners op en genereert
+%   aanpassingen van de posities van één ploeg. Vijf experts van Liverpool FC konden de
+%   aanpassingen niet onderscheiden van echte corners (F1 0,60) en vonden ze in 90% van de
+%   situaties gunstig. Lengte en gewicht zijn de enige fysieke kenmerken; de expertstudie met
+%   vier taken is een sjabloon voor de evaluatie met RBFA-analisten (Taak 7).
 
 \section{Koppeling met wedstrijdgebeurtenissen}
 \label{sec:lit-uitkomst}
@@ -223,6 +274,13 @@
 \label{sec:lit-jeugd}
 % Topic F -> context en ethische reflectie
 % Maturatie, relative age effect, talentidentificatie, gebruik van data van minderjarigen.
+%
+% Fysieke testen en het oordeel van coaches:
+% - \citet{gilson2026current} (enkel abstract; 331 elitejeugdspelers, 9-14 jaar): coachscores
+%   voor huidige prestatie en toekomstig potentieel hangen sterk samen (r = 0,70) en worden mee
+%   bepaald door sprint, sprong en richtingsverandering; de sprint (30 m) voorspelt beide scores.
+%   Fysieke capaciteiten sturen dus het oordeel van coaches: relevant voor de expertvalidatie
+%   (Taak 7) en voor de ethische reflectie (maturatiegevoelige kenmerken in talentoordelen).
 %
 % Expertoordeel vs. actuariële combinatie van informatie:
 % - \citet{peringa2025uniform}: Lens Model. Scouts combineren cues inconsistent en
