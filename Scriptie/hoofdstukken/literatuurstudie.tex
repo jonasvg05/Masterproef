@@ -1,546 +1,847 @@
-\chapter{Literatuurstudie}
+\chapter{Literature review}
 \label{ch:literatuur}
 
-% Schrijf per topic, niet per paper. Elke sectie volgt hetzelfde patroon:
-%   1. Wat is er bekend? (synthese over meerdere bronnen heen)
-%   2. Hoe wordt het gemeten / met welke data en methoden?
-%   3. Wat zijn de beperkingen?
-%   4. Gap: wat ontbreekt en welke onderzoeksvraag pakt dat aan?
-% Topiccodes (A-F) komen overeen met het tabblad 'Topics' in
-% Literatuur_studie/bronnen_literatuurstudie.xlsx.
+% Write per theme, not per paper. Every section follows the same pattern:
+%   1. What is known? (synthesis across several sources)
+%   2. How is it measured / with which data and methods? (not too technical: details -> methodology)
+%   3. What are the limitations?
+%   4. Gap: what is missing and which research question addresses it?
+% Length: max. 10 pages (target length per section is given at each section).
+% Topic codes (A-F, X) from Literatuur_studie/bronnen_literatuurstudie.xlsx -> new sections:
+%   A -> 2.1/2.2, B -> 2.1/2.2, C -> 2.3, D -> 2.4, E -> 2.5, X -> intro/2.6,
+%   F (youth, talent, ethics) -> Introduction chapter and ethical reflection (notes moved to inleiding.tex).
+% The research questions are not final yet: the structure follows the two parts of the
+% RBFA assignment (physical profiles and mismatches) and works for both versions.
+% RQ1-RQ3 = research questions (OV1-OV3 in the spreadsheet and summary); Task 3/7 = work plan tasks.
 
-% Inleiding: doel van het hoofdstuk en opbouw (welke secties, waarom die volgorde).
+Physical data on football players are available in large quantities today,
+but which measurements say something about what a player is physically capable
+of, and about who wins a duel, is much less clear. The assignment of the RBFA
+consists of two parts: building physical profiles of players from event and
+tracking data, and detecting physical mismatches between opponents that can
+influence the course of a match. Sports science has long described the
+physical load of players, but usually summarises it in simple measures over a
+full match. Computer science uses the same positional and event data to build
+machine learning models for tactics and the value of actions
+\citep{goes2021unlocking}. Several authors argue for bringing both
+perspectives together \citep{herold2019machine, olthof2026perspectives}.
+This chapter does so for physical performance in football.
 
-\section{Fysieke prestatie-indicatoren in het voetbal}
-\label{sec:lit-indicatoren}
-% Topic A -> OV1
-% Totale afstand, high-speed running, sprints, topsnelheid, acceleraties/deceleraties,
-% richtingsveranderingen, luchtduels. Verschillen per positie en niveau.
-%
-% - \citet{gregory2022influence} (WK vrouwen 2019, 52 wedstrijden, optische tracking 25 Hz):
-%   snelheid, absolute versnelling en tortuositeit per frame, per positie en per spelfase.
-%   Aanvallers en vleugelspelers sprinten vooral in de finishing-fase en wandelen in de
-%   build-up; centrale verdedigers en backs net omgekeerd zonder bal (gem. snelheid centrale
-%   verdediger 1,80 m/s bij opp. build-up vs. 2,67 m/s bij opp. finishing). Centrale
-%   middenvelders zijn het gelijkmatigst. De fysieke eisen van een rol hangen dus sterk af van
-%   de fase: relevant om de eisen per rol te bepalen (OV1). Tortuositeit (hoe krom een loopbaan
-%   is over 3 s) is een kandidaat-maat voor richtingsverandering.
-% - \citet{giles2020machine} (tennis, Hawk-Eye 25 Hz): richtingsveranderingen van gemiddelde en
-%   hoge intensiteit automatisch detecteren. Drie experts labelen op video (1494 COD met volledige
-%   overeenkomst), random forest op 1128 features uit afstand, hoekverandering, snelheid en
-%   versnelling, gevolgd door piekdetectie met een hoekdrempel van 20 graden: F1 0,73 buiten de
-%   steekproef (hoge intensiteit 0,77). Sjabloon om COD in voetbal uit tracking te meten (OV1).
-%
-% - \citet{bradley2011effect} (EPL 2006/07, 20 wedstrijden, ProZone): formatie verandert het
-%   totale (VHI-)volume niet, wel de verdeling met/zonder bal (4-5-1: 312 m VHI met bal vs. ~420 m
-%   in 4-4-2/4-3-3, maar ~19% meer zonder bal) en de eisen van rollen (aanvallers in 4-3-3 28-32%
-%   meer HI). Rolprofielen per formatie en per balbezitfase bekijken (OV1).
-% - \citet{baptista2019comparison} (Noorse eersteklasser, 15 thuiswedstrijden, LPM 20 Hz): per
-%   positie nauwelijks verschil tussen 1-4-5-1 en 1-3-5-2; centrale verdedigers in een
-%   viermansverdediging meer HIR-acties (36 vs. 28, r = 0,37), wingbacks in 3-5-2 iets meer
-%   HIR-afstand. Formatie is context voor rolprofielen, maar het effect is klein t.o.v. de
-%   variatie tussen wedstrijden; formaties werden subjectief bepaald.
-%
-% - \citet{carling2013interpreting} (opiniestuk, Sports Med): pleit voor een pragmatische
-%   interpretatie van time-motion-data. Lager gerangschikte ploegen lopen meer op hoge snelheid;
-%   positieverschillen die absoluut groot lijken (flankmiddenvelders 1214 vs. centrale verdedigers
-%   603 m > 19,8 km/u) krimpen relatief t.o.v. de totale afstand (bv. 8,1 vs. 10,5% voor centrale
-%   en flankmiddenvelders); vermoeidheid is moeilijk aan te tonen zonder confounders
-%   (balspeeltijd, stand). Profielen ook relatief en t.o.v. de capaciteit van de speler bekijken.
-%
-% - \citet{bradley2018current} (commentaar, IJSPP): de 'traditionele' aanpak (afstand per
-%   snelheidszone) geeft 'blinde' afstanden; de 'geïntegreerde' aanpak koppelt elke HI-actie aan
-%   haar tactisch doel per positie. Voorbeeld: centrale middenvelders, backs en spitsen lopen elk
-%   ~600 m op hoge intensiteit, maar met een heel ander profiel (bv. spits 23% druk zetten, 32%
-%   door het centrum; centrale verdediger 20% terugspurten). Oorsprong van ju2023tier en
-%   llana2022worth; de auteurs vragen automatisering met ML en indeling per spelfase (OV1).
-%
-% - \citet{ju2023tier} (EPL 2018/19, 50 wedstrijden, HI > 19,8 km/u manueel gecodeerd naar
-%   tactisch doel): totale HI-afstand verschilt niet tussen top 5 en de rest (~7100-7800 m),
-%   maar in balbezit loopt de top ~34% meer (3277 vs. ~2440 m, ES 1,4-1,6), vooral 'Move to
-%   Receive/Exploit Space' en 'Run with Ball'. Zonder bal geen verschillen. Ruwe volumes zijn dus
-%   weinig onderscheidend; het tactische doel van de run wel (OV1). Kanttekening: per minuut
-%   effectieve speeltijd verdwijnen de verschillen, en gecontextualiseerde acties variëren sterk
-%   van wedstrijd tot wedstrijd (CV 48% vs. 13% voor HI-afstand).
-% - \citet{ju2023contextualised} (zelfde 50 EPL-wedstrijden, 244 spelers): dezelfde codering per
-%   5 algemene en 11 gespecialiseerde rollen. Elke rol heeft een eigen fysiek-tactisch profiel
-%   (COP: Run in Behind en Close Down/Press, WDP: Over/Underlap, CDP: Covering). Algemene
-%   posities over- of onderschatten de eisen: FB 34% minder en WB 15% meer HI-afstand dan 'WDP',
-%   CDM 30% minder dan 'CMP'. CV van wedstrijd tot wedstrijd 21-22% (HI-afstand) en 62-67%
-%   (gecontextualiseerde acties): stabiliteit wordt moeilijk (OV1).
-%
-% - \citet{llana2022worth} (preprint; SkillCorner broadcast tracking + StatsBomb, ~70% van de
-%   Big-5 2020/21): automatiseert die contextualisering. HI-runs (> 21 km/u) worden gekoppeld aan
-%   balbezit, aanvals- en verdedigingstype, rol per seconde en hun begin- en eindzone t.o.v. het
-%   blok van de tegenstander (inside, wing, back), genormaliseerd per 30 min effectieve speeltijd
-%   in/uit balbezit. Profielen per speler als percentiel binnen de rol (bv. 60-80% van de
-%   HI-runs van wingers in aanval is zonder bal). Zelfde databron als de RBFA: rechtstreeks
-%   sjabloon voor de profielen van OV1 en Taak 3.
-%
-% Fysieke capaciteit per speler:
-% - \citet{morin2021individual} (13 profvoetballers, GPS 18 Hz, vijf weken training): uit de
-%   hoogste versnellingen per snelheidsvak volgt per speler een bijna perfect lineair
-%   versnelling-snelheidsprofiel (R^2 > 0,984), met A0 = theoretische maximale versnelling
-%   (~7,2-7,7 m/s^2) en S0 = theoretische maximale snelheid (~9,2-9,5 m/s), zonder sprinttest.
-%   Betrouwbaar tussen twee periodes van twee weken (SEM 3,3% voor S0, 5,4% voor A0) en met grote
-%   verschillen tussen spelers. Interpreteerbare capaciteitsmaten voor de profielen (OV1) en
-%   rechtstreeks in te vullen in de time-to-intercept van pitch control en drukmaten (OV2).
-% - \citet{alonsocallejo2022effect} (25 spelers van een Spaanse tweedeklasser, GPS 18 Hz, 6
-%   microcycli): AS-profiel per sessie volgens Morin. Op de wedstrijddag zijn A0, ACCmax en Smax
-%   significant hoger dan op elke trainingsdag (A0 ~8,3-8,7 vs. ~5,7-6,6 m/s^2; S0 ~9,2-9,5 m/s);
-%   de lichtste trainingsdag (MD-2) het laagst. Centrale verdedigers het hoogst in versnelling,
-%   flankspelers in snelheid (Smax 8,82 vs. 7,96 m/s voor middenvelders). Profielen hangen dus af
-%   van de context: uit wedstrijddata halen en over meerdere wedstrijden aggregeren (OV1).
-% - \citet{olivalozano2020acceleration} (23 spelers, LaLiga 123, 13 wedstrijden, GPS 10 Hz):
-%   versnellings- (> 3 m/s^2) en sprintprofielen (> 24 km/u) per positie. Flankmiddenvelders het
-%   hoogst (34,9 versnellingen en 64,5 vertragingen met hoge intensiteit, 15,9 sprints, Vmax 32,0
-%   km/u), middenvelders het minst sprints (4,6) en laagste Vmax (28,5 km/u). Alle posities
-%   vertragen vaker hard dan ze hard versnellen; versnellingen starten rond 5-6 km/u. Versnelling,
-%   vertraging en sprint als aparte dimensies van een profiel (OV1).
-% - \citet{sonderegger2016challenge} (72 Zwitserse U18-spelers, LPM): de maximale versnelling
-%   daalt lineair met de beginsnelheid (6,0 m/s^2 vanuit stilstand, 2,3 vanuit ~17 km/u; r = -0,98).
-%   Een vaste drempel van 3 m/s^2 is dus 50% van het maximum vanuit stilstand maar bijna maximaal
-%   vanuit 15 km/u. Voorstel: percentage acceleration t.o.v. de maximale versnelling bij die
-%   beginsnelheid. Zelfde verband als het AS-profiel van Morin: intensiteit relatief t.o.v. de
-%   eigen capaciteit uitdrukken (OV1).
+\citet{houtmeyers2021managing} distinguish four levels of data analysis in
+elite sport: descriptive (what happened?), diagnostic (why?), predictive (what
+will happen?) and prescriptive (what should we do?). This classification also
+shapes the structure of this chapter. A physical profile \emph{describes} a
+player; a mismatch between two players or lines is a \emph{prediction} of what
+may happen on the pitch; and advice such as ``which full-back do we put
+against this winger?'' is a first step towards \emph{prescriptive} analysis.
 
-\section{Meten van fysieke prestaties}
-\label{sec:lit-meten}
-% Topic B -> OV1 (stabiliteit)
-% Trackingsystemen (optisch, GPS/LPS, broadcast tracking zoals SkillCorner), validiteit,
-% variabiliteit van wedstrijd tot wedstrijd, normalisatie (per 90 min, per positie,
-% balbezit), drempelwaarden voor snelheidszones.
-%
-% Synchronisatie en preprocessing van event- en trackingdata:
-% - \citet{oonk2026databallpy}: open-source Python-pakket (DataBallPy) dat event- en
-%   trackingdata in één Game-object bundelt en synchroniseert met een Needleman-Wunsch-
-%   algoritme. Naïeve timestamp-alignering wijkt 1.82 (±4.06) s af; correcte synchronisatie
-%   verlaagt de Brier loss van een xG-model van 0.096 naar 0.082. Relevant omdat fysieke
-%   metrieken per balbezit/fase (normalisatie, Taak 3) en de koppeling mismatch <-> kans (OV3)
-%   een correcte synchronisatie vereisen. Berekent ook afstand in snelheids-/acceleratiezones.
-% - \citet{anzer2021goal} zijn de oorspronkelijke bron van die 1,82 s: op 219 manueel gelabelde
-%   Bundesligaschoten wijken de eventtijdstempels gemiddeld 1,82 (±4,06) s af (tot 20 s), hun
-%   synchronisatie (aftrap uitlijnen, bal binnen 2 m, gewogen afstand tot eventlocatie) maar
-%   0,23 (±0,49) s; 95,9% binnen 0,3 s vs. 28,8% voor de ruwe tijdstempels.
-%
-% Normalisatie, context en betrouwbaarheid:
-% - \citet{davis2024methodology}: indicatoren normaliseren per actie, per 90 min, per balbezit
-%   of per balspeeltijd (SkillCorner normaliseert sommige fysieke metrieken per 60 min
-%   balspeeltijd). Fysieke indicatoren hangen af van context: formatie (back three vs. back
-%   four), thuis/uit, veldconditie, stand en tegenstander. Betrouwbaarheid meten door een
-%   indicator over twee helften van de data of opeenvolgende seizoenen te correleren.
-% - \citet{mortensen2020estimating} (preprint; Chelsea 2014/15, multicamera met gesimuleerde
-%   broadcastcamera): spelers zijn 20-60% van de tijd buiten beeld (verdedigers het meest). Hun
-%   metrieken buiten beeld voorspellen werkt goed voor volumes (totale afstand CV 0,05), maar
-%   minder voor zeldzame high-intensity metrieken (very high-speed afstand CV 0,31); een simpele
-%   schaling is vertekend. Piek-snelheden vielen altijd in beeld. Relevant voor SkillCorner.
-% - \citet{wu2023calculation} (short communication; CSL optisch 10 Hz, NFL GPS 10 Hz): snelheid als
-%   centrale differentie over +/- Delta frames. Met Delta = 1 schommelt de snelheid onrealistisch
-%   (coördinaten afgerond op 0,1 m); Delta = 4 (0,8 s) werkt voor voetbal; versnelling vraagt een
-%   groter venster dan snelheid. De afleiding bepaalt topsnelheid en versnelling mee: venster
-%   kiezen, rapporteren en de methode van de leverancier opvragen (Lit. 2.2, OV1).
-% - \citet{lagopenas2012role} (kort overzicht): stand, sterkte van de tegenstander en thuis/uit
-%   (en hun interactie) beïnvloeden fysieke output; spelers reguleren hun inspanning. Cijfers
-%   vooral secundair (Lago et al., 2010: afstand > 23 km/u tot 31% verschil naargelang context).
-%   Context als confounder bij profielen en bij de koppeling met uitkomsten (OV1, OV3).
-% - \citet{phatak2022context} (top-5-competities, seizoensstatistieken per ploeg): defensieve KPI's
-%   (blocks, tackles + interceptions) gedeeld door de tijd zonder bal keren van richting t.o.v.
-%   xGA: ruw +1 SD blocks -> +11 xGA, genormaliseerd -> -4 xGA. Zonder normalisatie meet je vooral
-%   ploegsterkte. Argument om fase-specifieke (fysieke) metrieken per tijd in die fase te
-%   normaliseren, zoals llana2022worth per 30 min in/uit balbezit (OV1, Taak 3).
-% - \citet{carling2016match} (Ligue 1, 12 spelers, 207 observaties): CV van wedstrijd tot wedstrijd
-%   per speler: high-speed running ~20% (11-26% per speler), sprint 37%, met/zonder balbezit
-%   26-32%, piek-5-min 24%; dalingen (vermoeidheid) 37-143%. Afstand >= 80% van de eigen maximale
-%   aerobe snelheid: CV 11,8%. Individuele drempels geven stabielere indicatoren; clubs moeten
-%   variabiliteit in hun eigen spelers meten (stabiliteitstest OV1, Taak 7).
-% - \citet{franks2016meta} (NBA en NHL): meta-metrieken om metrieken zelf te evalueren:
-%   discriminatie (welk deel van de verschillen tussen spelers is geen toeval), stabiliteit
-%   (blijft de waarde van een speler gelijk over seizoenen, na aftrek van toeval) en
-%   onafhankelijkheid (1 - R^2 t.o.v. de andere metrieken). Metrieken per minuut zijn
-%   stabieler, totalen discriminerender; shrinkage (empirical Bayes) verbetert beide. Direct
-%   bruikbaar voor de stabiliteitstest van fysieke profielen (OV1, Taak 7).
-%   Onderbouwt de normalisatiekeuzes van Taak 3 en de stabiliteitstest van OV1.
-%
-% - \citet{gregory2022influence}: spelfase (build-up, progression, finishing, met en zonder
-%   bal; verdedigingslinies via 1D-k-means op de x-coördinaat, K = 3) verklaart veel meer van
-%   de verschillen in snelheid dan de in-game winstkans: Wasserstein-afstand tot 0,79 voor
-%   fasen vs. 0,03-0,05 voor winstkans <= 30% vs. >= 70%. Met miljoenen observaties is elke
-%   Kolmogorov-Smirnov-test significant (p < 0,01), ook bij visueel identieke verdelingen:
-%   effectgroottes (Wasserstein) rapporteren i.p.v. p-waarden.
-% - Het winstkansmodel dat Gregory et al. gebruikten: \citet{robberechts2021bayesian} (top-5,
-%   12.758 trainings- en 1826 testwedstrijden, eventdata): Bayesiaans Poissonmodel voor toekomstige
-%   goals met tijdsafhankelijke coëfficiënten (scoreverschil, Elo, kaarten, kansen, xT, duels).
-%   Goed gekalibreerd, ook op het einde (ECE 0,002 in de laatste 10% vs. 0,10-0,17 voor LR/RF).
-%   Continue contextvariabele (fijner dan de stand) om fysieke profielen of mismatches voor te
-%   corrigeren (Taak 3, OV3).
-%
-% - \citet{herold2019machine}: trackingdata laat kwantitatieve vergelijkingen tussen spelers
-%   toe, maar snelle bewegingen en occlusies tussen spelers maken de data onnauwkeurig;
-%   voorzichtig zijn bij het vergelijken van resultaten tussen trackingsystemen (via Linke et
-%   al., 2018). Relevant voor de keuze en preprocessing van de RBFA-trackingbronnen (Taak 3).
-%
-% Betrouwbaarheid van versnellingsmaten:
-% - \citet{delaney2018importance} (rugby league, 48 profs, GPS 5 en 10 Hz): maten boven
-%   versnellingsdrempels (1/2/3 m/s^2) zijn minder betrouwbaar tussen toestellen (5 Hz: CV tot
-%   27,1%; tijd/afstand bij hoge vertragingen ook bij 10 Hz > 11%), gemiddelde versnelling/
-%   vertraging (Ave Acc/Dec) het meest (CV 1,2-6,5%) en is even gevoelig voor positieverschillen. Piekperiodes van snelheid en
-%   versnelling vallen bij korte vensters niet samen: aparte profieldimensies (OV1). Fabrikanten
-%   zijn niet uitwisselbaar: databronnen niet zomaar mengen. Kanttekening: GPS, geen voetbal.
-% - \citet{delaney2018modelling} (zelfde eerste auteur; 24 A-League-spelers, 434 observaties, GPS
-%   10 Hz): piekintensiteit over voortschrijdende vensters van 1-10 min volgt een power law
-%   (r = 0,97-0,98). Piek over 1 min ~173-196 m/min en 45-62 m/min high-speed; backs het hoogst
-%   in AveAcc, centrale verdedigers het laagst in afstand en metabolic power. De daling met de
-%   duur (helling ~ -0,16 tot -0,20) is voor alle posities nagenoeg gelijk. Piek en daling als
-%   twee parameters per speler (OV1).
+Section~\ref{sec:lit-data} discusses the types of data that are available and
+what they can and cannot measure. Section~\ref{sec:lit-fysiek} covers physical
+performance: the distinction between what a player runs in a match (output)
+and what a player is physically capable of (capacity), and how reliable these
+measures are. Section~\ref{sec:lit-profielen} examines how players are
+classified into roles and profiles. Section~\ref{sec:lit-mismatches} describes
+how it is determined which players face each other and how physical
+differences between opponents are modelled. Section~\ref{sec:lit-uitkomst}
+links physical performance to the outcome of actions and matches.
+Section~\ref{sec:lit-synthese} summarises the approaches discussed and
+formulates the research gaps that lead to the research questions of this
+thesis.
 
-\section{Spelersprofielen en rolclustering}
+The emphasis is on what is known and where the limits of current approaches
+lie.
+
+\clearpage
+\section{Event and tracking data in football}
+\label{sec:lit-data}
+% ~1 page. Which data exist (event data, optical tracking, broadcast tracking such as
+% SkillCorner, GPS/LPS) and what can and can't you measure with them? Linking event <-> tracking.
+% Not too technical: filters, windows and thresholds belong in the methodology.
+
+Data-driven analysis in football relies mainly on two types of data.
+\emph{Event data} record the on-ball actions in a match, such as passes, shots
+and tackles, together with their location, their outcome and the player
+involved \citep{oonk2026databallpy}. They are relatively cheap and widely
+available, which makes them the standard source for scouting and for models
+that assign a value to actions \citep{oonk2026databallpy, decroos2019actions}.
+Every provider uses its own format and definitions, so converting the data to a
+common representation is often a first step \citep{decroos2019actions}. Their
+main limitation for this thesis is that they only describe what happens around
+the ball: how players move without the ball, and therefore most of their
+physical effort, is not recorded.
+
+\emph{Tracking data} fill this gap. They contain the positions of all players
+and the ball several times per second, typically 10 to 25 times, and are
+usually obtained by applying computer vision to video images
+\citep{oonk2026databallpy}. Figure~\ref{fig:event-tracking} shows both
+types of data side by side. Two variants of tracking can be distinguished.
+Optical tracking uses a fixed installation of cameras in the stadium and
+follows all players throughout the match; it is expensive and therefore mainly
+used in top leagues \citep{davis2024methodology}. Broadcast tracking, offered by providers such as
+SkillCorner, extracts the positions from the television images instead. It is
+available for many more matches and competitions, but only covers the players
+who are in view of the camera \citep{mortensen2020estimating, llana2022worth}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{davis2024_eventdata}
+    \caption{Event data: the actions leading up to Belgium's second goal
+      against Brazil at the 2018 World Cup, with the attributes of one
+      action (data source: StatsBomb).}
+    \label{fig:event-data}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{davis2024_trackingdata}
+    \caption{Broadcast tracking data: the trajectories of all players and the
+      ball during 1.5~seconds, with the attributes of one player in one frame
+      (data source: Last Row).}
+    \label{fig:tracking-data}
+  \end{subfigure}
+  \caption{Event data describe individual on-ball actions, tracking data the
+    positions of all players and the ball at every time step. Reproduced from
+    \citet{davis2024methodology}, licensed under CC~BY~4.0.}
+  \label{fig:event-tracking}
+\end{figure}
+
+Physical metrics such as speed and acceleration are not measured directly in
+tracking data, but derived from successive positions. Small position errors are
+amplified in this step, and the way speed is computed, for instance over how
+many frames, affects values such as a player's top speed
+\citep{wu2023calculation}. The same authors note that providers rarely
+document how they compute these metrics. Broadcast tracking adds a second
+issue. In a study that simulated a broadcast camera on multi-camera data,
+players were out of view for roughly 20 to 60 percent of the time, defenders
+the most \citep{mortensen2020estimating}. Their total distance could still be
+estimated reasonably well, but rare high-intensity efforts were much harder to
+reconstruct. All peak speeds, in contrast, occurred while the player was in
+view. Measures of what a player is capable of, such as top speed, may
+therefore suffer less from this limitation than measures of how much a player
+runs, a distinction that returns in Section~\ref{sec:lit-fysiek}.
+
+Combining both types of data requires matching every event to the right moment
+in the tracking data. The timestamps of the two sources often do not agree: in
+Bundesliga data, event timestamps deviated on average 1.82~seconds, and
+sometimes up to 20~seconds, from the actual moment of the action
+\citep{anzer2021goal}. Within a few seconds the situation on the pitch can
+change completely, so synchronisation algorithms are used that align the
+events with the tracking data, for example based on the position of the ball
+\citep{anzer2021goal, oonk2026databallpy}. Correct synchronisation is
+therefore a prerequisite whenever physical data are linked to events, for
+instance to determine which players were involved in a duel or what an action
+led to.
+
+In short, event data describe what happens on the ball, while tracking data
+describe how all players move. Physical profiles therefore depend mainly on
+tracking data, whereas mismatches and their consequences require both.
+
+% Source notes:
+%
+% Synchronisation of event and tracking data:
+% - \citet{oonk2026databallpy}: open-source Python package (DataBallPy) that bundles event and
+%   tracking data in one Game object and synchronises them with a Needleman-Wunsch
+%   algorithm. Naive timestamp alignment is off by 1.82 (±4.06) s; correct synchronisation
+%   lowers the Brier loss of an xG model from 0.096 to 0.082. Relevant because physical
+%   metrics per possession/phase (normalisation, Task 3) and the link mismatch <-> chance (RQ3)
+%   require correct synchronisation. Also computes distance in speed/acceleration zones.
+% - \citet{anzer2021goal} are the original source of that 1.82 s: on 219 manually labelled
+%   Bundesliga shots the event timestamps are off by 1.82 (±4.06) s on average (up to 20 s), their
+%   synchronisation (aligning kick-off, ball within 2 m, weighted distance to event location) only
+%   0.23 (±0.49) s; 95.9% within 0.3 s vs. 28.8% for the raw timestamps.
+%
+% Accuracy and limitations of tracking data:
+% - \citet{mortensen2020estimating} (preprint; Chelsea 2014/15, multi-camera with simulated
+%   broadcast camera): players are out of view 20-60% of the time (defenders the most). Predicting
+%   their metrics out of view works well for volumes (total distance CV 0.05), but
+%   less for rare high-intensity metrics (very high-speed distance CV 0.31); simple
+%   scaling is biased. Peak speeds always occurred in view. Relevant for SkillCorner.
+% - \citet{wu2023calculation} (short communication; CSL optical 10 Hz, NFL GPS 10 Hz): speed as
+%   central difference over +/- Delta frames. With Delta = 1 the speed fluctuates unrealistically
+%   (coordinates rounded to 0.1 m); Delta = 4 (0.8 s) works for football; acceleration requires a
+%   larger window than speed. The derivation co-determines top speed and acceleration: choose the
+%   window, report it and ask the provider for its method (Section 2.1, RQ1).
+% - \citet{herold2019machine}: tracking data allow quantitative comparisons between players,
+%   but fast movements and occlusions between players make the data inaccurate;
+%   be careful when comparing results between tracking systems (via Linke et
+%   al., 2018). Relevant for the choice and preprocessing of the RBFA tracking sources (Task 3).
+% - See also \citet{goes2021unlocking} (synthesis): optical tracking is sufficient for positions
+%   (0-0.5 m), less accurate for distance during changes of direction (via Mara et al., 2017).
+
+\section{Physical performance of players}
+\label{sec:lit-fysiek}
+% ~3 pages. Common thread: output (what a player runs) vs. capacity (what a player can do).
+
+The physical performance of a player can be described in two ways. The first
+is \emph{output}: what a player does in a match, such as the distance covered
+or the number of sprints. The second is \emph{capacity}: what a player is
+physically capable of, such as top speed or maximal acceleration. Most of the
+literature focuses on output. This section first discusses what output
+measures reveal and why they are hard to interpret, then turns to capacity, and
+finally asks how reliable both kinds of measures are.
+
+\subsection{Physical output: what players run}
+\label{sec:lit-output}
+% Distances, high-speed running, sprints and accelerations per position and role; tactical purpose
+% of a run; strong dependence on context (formation, score, opponent, possession,
+% phase of play) and normalisation. Physical volumes do not distinguish successful teams.
+
+Physical output is traditionally described as the distance a player covers in
+different speed zones, together with the number of sprints, accelerations and
+decelerations. These measures differ between positions; wide midfielders, for
+example, perform the most high-intensity efforts
+\citep{olivalozano2020acceleration}. They also depend strongly on context:
+formation, score, opponent, home advantage and phase of play all influence how
+much and when players run \citep{bradley2011effect, baptista2019comparison,
+lagopenas2012role, gregory2022influence}. Output is therefore usually
+normalised, for instance per minute of ball-in-play time or per minute in or
+out of possession \citep{davis2024methodology}. Without such a correction, a
+metric mainly reflects the team rather than the player \citep{phatak2022context}.
+
+Distances are also ``blind'': they show how much a player runs, but not why
+\citep{bradley2018current}. Labelling every high-intensity run with its
+tactical purpose, such as pressing or running in behind, reveals a distinct
+profile per role, even between roles that a general position lumps together,
+such as full-backs and wing-backs \citep{ju2023tier, ju2023contextualised}.
+This labelling has since been automated on broadcast tracking data
+\citep{llana2022worth}.
+
+Finally, more running does not mean better performance. Lower-ranked teams
+often run more at high speed than successful ones
+\citep{carling2013interpreting}, and the top teams in the Premier League only
+ran more in possession, a difference that disappeared once their larger share
+of possession was taken into account \citep{ju2023tier}. Output thus says as
+much about the team as about the player, which motivates looking at what a
+player is capable of.
+
+% Source notes:
+%
+% Output per position and role:
+% - \citet{bradley2011effect} (EPL 2006/07, 20 matches, ProZone): formation does not change the
+%   total (VHI) volume, but it does change the split with/without the ball (4-5-1: 312 m VHI with ball vs. ~420 m
+%   in 4-4-2/4-3-3, but ~19% more without the ball) and the demands of roles (attackers in 4-3-3 28-32%
+%   more HI). Look at role profiles per formation and per possession phase (RQ1).
+% - \citet{baptista2019comparison} (Norwegian top-flight club, 15 home matches, LPM 20 Hz): per
+%   position hardly any difference between 1-4-5-1 and 1-3-5-2; central defenders in a
+%   back four more HIR actions (36 vs. 28, r = 0.37), wing-backs in 3-5-2 slightly more
+%   HIR distance. Formation is context for role profiles, but the effect is small compared to the
+%   variation between matches; formations were determined subjectively.
+%
+% - \citet{carling2013interpreting} (opinion piece, Sports Med): argues for a pragmatic
+%   interpretation of time-motion data. Lower-ranked teams run more at high speed;
+%   positional differences that look large in absolute terms (wide midfielders 1214 vs. central defenders
+%   603 m > 19.8 km/h) shrink relative to total distance (e.g. 8.1 vs. 10.5% for central
+%   and wide midfielders); fatigue is hard to demonstrate without confounders
+%   (ball-in-play time, score). Also look at profiles in relative terms and relative to the player's capacity.
+%
+% - \citet{bradley2018current} (commentary, IJSPP): the 'traditional' approach (distance per
+%   speed zone) gives 'blind' distances; the 'integrated' approach links every HI action to
+%   its tactical purpose per position. Example: central midfielders, full-backs and strikers each run
+%   ~600 m at high intensity, but with a very different profile (e.g. striker 23% pressing, 32%
+%   through the centre; central defender 20% recovery runs). Origin of ju2023tier and
+%   llana2022worth; the authors call for automation with ML and classification per phase of play (RQ1).
+%
+% - \citet{ju2023tier} (EPL 2018/19, 50 matches, HI > 19.8 km/h manually coded by
+%   tactical purpose): total HI distance does not differ between the top 5 and the rest (~7100-7800 m),
+%   but in possession the top teams run ~34% more (3277 vs. ~2440 m, ES 1.4-1.6), mainly 'Move to
+%   Receive/Exploit Space' and 'Run with Ball'. No differences out of possession. Raw volumes are therefore
+%   hardly discriminating; the tactical purpose of the run is (RQ1). Caveat: per minute of
+%   effective playing time the differences disappear, and contextualised actions vary strongly
+%   from match to match (CV 48% vs. 13% for HI distance).
+% - \citet{ju2023contextualised} (same 50 EPL matches, 244 players): the same coding for
+%   5 general and 11 specialised roles. Each role has its own physical-tactical profile
+%   (COP: Run in Behind and Close Down/Press, WDP: Over/Underlap, CDP: Covering). General
+%   positions over- or underestimate the demands: FB 34% less and WB 15% more HI distance than 'WDP',
+%   CDM 30% less than 'CMP'. Match-to-match CV 21-22% (HI distance) and 62-67%
+%   (contextualised actions): stability becomes difficult (RQ1).
+%
+% - \citet{llana2022worth} (preprint; SkillCorner broadcast tracking + StatsBomb, ~70% of the
+%   Big 5 2020/21): automates this contextualisation. HI runs (> 21 km/h) are linked to
+%   possession, type of attack and defence, role per second and their start and end zone relative to the
+%   opponent's block (inside, wing, back), normalised per 30 min of effective playing time
+%   in/out of possession. Profiles per player as a percentile within the role (e.g. 60-80% of the
+%   HI runs of wingers in attack are off the ball). Same data source as the RBFA: direct
+%   template for the profiles of RQ1 and Task 3.
+%
+% Phase of play:
+% - \citet{gregory2022influence} (2019 Women's World Cup, 52 matches, optical tracking 25 Hz):
+%   speed, absolute acceleration and tortuosity per frame, per position and per phase of play.
+%   Attackers and wingers sprint mainly in the finishing phase and walk in the
+%   build-up; central defenders and full-backs the other way round without the ball (mean speed central
+%   defender 1.80 m/s in opp. build-up vs. 2.67 m/s in opp. finishing). Central
+%   midfielders are the most even. The physical demands of a role therefore depend strongly on
+%   the phase: relevant for determining the demands per role (RQ1). Tortuosity (how curved a path
+%   is over 3 s) is a candidate measure for change of direction.
+%
+% Context and normalisation:
+% - \citet{davis2024methodology}: normalise indicators per action, per 90 min, per possession
+%   or per ball-in-play time (SkillCorner normalises some physical metrics per 60 min of
+%   ball-in-play time). Physical indicators depend on context: formation (back three vs. back
+%   four), home/away, pitch condition, score and opponent.
+% - \citet{lagopenas2012role} (short review): score, strength of the opponent and home/away
+%   (and their interaction) influence physical output; players regulate their effort. Figures
+%   mostly secondary (Lago et al., 2010: distance > 23 km/h up to 31% difference depending on context).
+%   Context as a confounder for profiles and for the link with outcomes (RQ1, RQ3).
+% - \citet{phatak2022context} (top-5 leagues, season statistics per team): defensive KPIs
+%   (blocks, tackles + interceptions) divided by time out of possession reverse direction relative to
+%   xGA: raw +1 SD blocks -> +11 xGA, normalised -> -4 xGA. Without normalisation you mainly measure
+%   team strength. Argument to normalise phase-specific (physical) metrics by the time in that phase,
+%   as llana2022worth does per 30 min in/out of possession (RQ1, Task 3).
+% - \citet{gregory2022influence}: phase of play (build-up, progression, finishing, with and without
+%   the ball; defensive lines via 1D k-means on the x coordinate, K = 3) explains much more of
+%   the differences in speed than the in-game win probability: Wasserstein distance up to 0.79 for
+%   phases vs. 0.03-0.05 for win probability <= 30% vs. >= 70%. With millions of observations every
+%   Kolmogorov-Smirnov test is significant (p < 0.01), even for visually identical distributions:
+%   report effect sizes (Wasserstein) instead of p-values.
+%
+% Peak load (physical demands of a role):
+% - \citet{delaney2018modelling} (same first author; 24 A-League players, 434 observations, GPS
+%   10 Hz): peak intensity over rolling windows of 1-10 min follows a power law
+%   (r = 0.97-0.98). Peak over 1 min ~173-196 m/min and 45-62 m/min high-speed; full-backs highest
+%   in AveAcc, central defenders lowest in distance and metabolic power. The decline with
+%   duration (slope ~ -0.16 to -0.20) is nearly identical for all positions. Peak and decline as
+%   two parameters per player (RQ1).
+
+\subsection{Physical capacity: what players can do}
+\label{sec:lit-capaciteit}
+% Top speed, acceleration, deceleration and change of direction as capacity of the player
+% (AS profile), less context-sensitive than output; capacity relative to one's own maxima.
+
+Physical capacity describes the upper limits of a player: top speed,
+acceleration, deceleration and change of direction. These limits depend less on
+tactics than output does, although they only become visible when a match
+situation demands a maximal effort. A promising way to measure them without
+separate tests is the acceleration-speed profile: the highest accelerations a
+player reaches at each speed form an almost straight line, from which a maximal
+acceleration and a maximal speed can be read off. These values differed
+considerably between players and were reliable between two periods of two weeks
+\citep{morin2021individual}. They were clearly higher in matches than in
+training and unstable when based on a single light session
+\citep{alonsocallejo2022effect}, so profiles are best derived from several
+matches.
+
+Capacity also helps to judge individual efforts. Because maximal acceleration
+drops with the speed at which an effort starts, a fixed threshold for a
+``high'' acceleration means something different for a player who is already
+running than for one starting from a standstill; expressing efforts relative to
+the player's own capacity avoids this \citep{sonderegger2016challenge}. Braking
+deserves separate attention, as players decelerate hard more often than they
+accelerate hard \citep{olivalozano2020acceleration}. Change of direction is the
+hardest capacity to capture: there is no standard measure in football tracking
+data, only proposals such as the curvature of a player's path
+\citep{gregory2022influence} or a model trained on expert labels in tennis
+\citep{giles2020machine}. Moreover, most work on capacity profiles uses GPS
+data from training or from a single team; deriving them from match tracking
+data for many players has hardly been studied.
+
+% Source notes:
+%
+% - \citet{morin2021individual} (13 professional footballers, GPS 18 Hz, five weeks of training): from the
+%   highest accelerations per speed bin follows, per player, a nearly perfectly linear
+%   acceleration-speed profile (R^2 > 0.984), with A0 = theoretical maximal acceleration
+%   (~7.2-7.7 m/s^2) and S0 = theoretical maximal speed (~9.2-9.5 m/s), without a sprint test.
+%   Reliable between two periods of two weeks (SEM 3.3% for S0, 5.4% for A0) and with large
+%   differences between players. Interpretable capacity measures for the profiles (RQ1) and
+%   directly usable in the time-to-intercept of pitch control and pressure measures (RQ2).
+% - \citet{alonsocallejo2022effect} (25 players of a Spanish second-division club, GPS 18 Hz, 6
+%   microcycles): AS profile per session following Morin. On match day A0, ACCmax and Smax are
+%   significantly higher than on any training day (A0 ~8.3-8.7 vs. ~5.7-6.6 m/s^2; S0 ~9.2-9.5 m/s);
+%   the lightest training day (MD-2) the lowest. Central defenders highest in acceleration,
+%   wide players in speed (Smax 8.82 vs. 7.96 m/s for midfielders). Profiles therefore depend on
+%   context: derive them from match data and aggregate over several matches (RQ1).
+% - \citet{olivalozano2020acceleration} (23 players, LaLiga 123, 13 matches, GPS 10 Hz):
+%   acceleration (> 3 m/s^2) and sprint profiles (> 24 km/h) per position. Wide midfielders
+%   highest (34.9 high-intensity accelerations and 64.5 decelerations, 15.9 sprints, Vmax 32.0
+%   km/h), midfielders fewest sprints (4.6) and lowest Vmax (28.5 km/h). All positions
+%   decelerate hard more often than they accelerate hard; accelerations start around 5-6 km/h. Acceleration,
+%   deceleration and sprint as separate dimensions of a profile (RQ1).
+% - \citet{sonderegger2016challenge} (72 Swiss U18 players, LPM): maximal acceleration
+%   decreases linearly with initial speed (6.0 m/s^2 from standstill, 2.3 from ~17 km/h; r = -0.98).
+%   A fixed threshold of 3 m/s^2 is thus 50% of the maximum from standstill but almost maximal
+%   from 15 km/h. Proposal: percentage acceleration relative to the maximal acceleration at that
+%   initial speed. Same relationship as Morin's AS profile: express intensity relative to one's
+%   own capacity (RQ1).
+%
+% Change of direction:
+% - \citet{giles2020machine} (tennis, Hawk-Eye 25 Hz): automatically detecting changes of direction of medium and
+%   high intensity. Three experts label on video (1494 CODs with full
+%   agreement), random forest on 1128 features from distance, change in angle, speed and
+%   acceleration, followed by peak detection with an angle threshold of 20 degrees: F1 0.73 out of
+%   sample (high intensity 0.77). Template for measuring COD in football from tracking (RQ1).
+% - Tortuosity as a measure of change of direction: \citet{gregory2022influence} (see 2.2.1).
+
+\subsection{Reliability of physical metrics}
+\label{sec:lit-betrouwbaarheid}
+% Match-to-match variability, measures of reliability and stability,
+% how much data you need (cf. minimum of 180 min on the RBFA platform).
+
+A metric is only useful for profiling if it reflects the player rather than a
+single match. Output varies strongly between matches: within the same player,
+by about 20\% for high-speed distance and 37\% for sprint distance
+\citep{carling2016match}, and even more for runs labelled by their tactical
+purpose \citep{ju2023tier, ju2023contextualised}. Measures relative to a
+player's own capacity were considerably more stable \citep{carling2016match}.
+Reliability can be checked by comparing a metric over two halves of the data or
+two consecutive seasons \citep{davis2024methodology}, or more broadly by asking
+whether it separates players, stays stable over time and adds information to
+other metrics. Metrics per minute, and pulling the values of players with
+little data towards the average, improved these properties
+\citep{franks2016meta}.
+
+Reliability also depends on the measuring system: in rugby league,
+threshold-based acceleration counts were much less consistent between GPS
+devices than the average acceleration, and devices from different manufacturers
+were not interchangeable \citep{delaney2018importance}. Overall, capacity
+measures appear more stable than output measures, but how many matches are
+needed before a capacity profile can be trusted is unknown, as the authors of
+the acceleration-speed profile also note \citep{morin2021individual}.
+
+% Source notes:
+%
+% - \citet{davis2024methodology}: measure reliability by correlating an indicator over two halves
+%   of the data or over consecutive seasons.
+% - \citet{carling2016match} (Ligue 1, 12 players, 207 observations): match-to-match CV
+%   per player: high-speed running ~20% (11-26% per player), sprint 37%, with/without possession
+%   26-32%, peak 5 min 24%; declines (fatigue) 37-143%. Distance >= 80% of one's own maximal
+%   aerobic speed: CV 11.8%. Individual thresholds give more stable indicators; clubs should
+%   measure variability in their own players (stability test RQ1, Task 7).
+% - \citet{franks2016meta} (NBA and NHL): meta-metrics to evaluate metrics themselves:
+%   discrimination (which share of the differences between players is not due to chance), stability
+%   (does a player's value stay the same over seasons, after removing chance) and
+%   independence (1 - R^2 relative to the other metrics). Per-minute metrics are
+%   more stable, totals more discriminating; shrinkage (empirical Bayes) improves both. Directly
+%   usable for the stability test of physical profiles (RQ1, Task 7).
+%   Supports the normalisation choices of Task 3 and the stability test of RQ1.
+%
+% Reliability of acceleration measures:
+% - \citet{delaney2018importance} (rugby league, 48 professionals, GPS 5 and 10 Hz): measures above
+%   acceleration thresholds (1/2/3 m/s^2) are less reliable between devices (5 Hz: CV up to
+%   27.1%; time/distance at high decelerations also at 10 Hz > 11%), mean acceleration/
+%   deceleration (Ave Acc/Dec) the most (CV 1.2-6.5%) and is equally sensitive to positional differences. Peak periods of speed and
+%   acceleration do not coincide for short windows: separate profile dimensions (RQ1). Manufacturers
+%   are not interchangeable: do not simply mix data sources. Caveat: GPS, not football.
+
+\section{Roles and player profiles}
 \label{sec:lit-profielen}
-% Topic C -> OV1
-% Regel- en percentielgebaseerde profielen versus clustering (k-means, GMM, ...),
-% keuze van het aantal profielen, interpreteerbaarheid, stabiliteit.
-%
-% - \citet{davis2024methodology}: onderscheid tussen afgeleide indicatoren (tellingen,
-%   gemiddelden, geen context) en modelgebaseerde indicatoren. Stabiliteit van een
-%   spelersprofiel als nearest-neighbourprobleem over opeenvolgende seizoenen (via Decroos &
-%   Davis, 2019): wordt een speler in seizoen t+1 teruggevonden bij zijn eigen profiel van
-%   seizoen t? Rechtstreeks bruikbaar als stabiliteitstest voor clusters/profielen (OV1).
-%
-% - \citet{herold2019machine}: in het overzicht van ML in voetbal is unsupervised clustering
-%   (k-means, EM, PCA) even vaak gebruikt als supervised classificatie, o.a. om rollen van
-%   spelers per tijdsvenster uit tracking te halen (via Bialkowski et al., 2014). Toepassingen
-%   zijn technisch-tactisch; clustering op fysieke metrieken komt in de review niet voor.
-%
-% - \citet{pappalardo2019playerank} (PlayeRank, Wyscout-eventdata, 31 miljoen events, 21.361
-%   spelers): rollen per speler per wedstrijd via k-means op het zwaartepunt van zijn events;
-%   k = 8 gekozen met de silhouettescore (0,43), hybride rollen via soft clustering, en
-%   versatiliteit als entropie van de rollen over wedstrijden. Clustering op heatmaps gaf
-%   slechtere clusters (silhouette < 0,2). Vergelijkt spelers enkel binnen hun rol. Sjabloon
-%   voor de rol- en profielclustering van Taak 3, maar zonder fysieke of trackingfeatures (door
-%   de auteurs zelf als uitbreiding voorgesteld).
-%
-% - \citet{shaw2019dynamic} (Barça Sports Analytics Summit; 180 wedstrijden, tracking 25 Hz):
-%   formatie per venster van 2 min balbezit, in en uit balbezit apart, uit de gemiddelde
-%   onderlinge vectoren tussen spelers. Afstand tussen formaties = Wasserstein-afstand na optimale
-%   spelerkoppeling (Kuhn-Munkres) en schaalfactor; hiërarchische clustering geeft 20 sjablonen,
-%   nieuwe observaties worden met Bayesiaanse modelselectie toegewezen en elke speler krijgt een
-%   rol in het sjabloon. Basis van de rollen in llana2022worth en de zones in llana2020right.
-%   Rollen per periode i.p.v. vaste posities (Taak 3); geen kwantitatieve validatie.
-% - \citet{narizuka2018clustering} (preprint; 45 J1 League-wedstrijden): formatie als
-%   adjacentiematrix van de Delaunay-triangulatie van ploegmaats, Ward-clustering per seconde;
-%   over wedstrijden heen eerst manueel een gemiddelde formatie + rolnummers. Clusters tonen
-%   vooral positiewissels. Delaunay mét tegenstanders (door de auteurs voorgesteld) zou
-%   aangeven welke aanvaller aan welke verdediger grenst: kandidaat voor matchups (OV2).
-%
-% - \citet{ju2023contextualised}: profielen per algemene positie (bv. 'wide defensive player')
-%   vertekenen de fysieke eisen van gespecialiseerde rollen (full-back vs. wing-back, CDM vs.
-%   CAM, één vs. twee spitsen). Rollen werden manueel toegekend (gemiddelde positie, heatmap,
-%   video; kappa = 0,84); de auteurs noemen automatische rolclassificatie met ML als nodige stap.
-%   Argument om in Taak 3 per (geclusterde) rol te normaliseren i.p.v. per brede positie.
+% ~1.5 pages. From position to role (clustering, formation templates); profiles in research and in
+% practice (RBFA platform: radar 1-20 per position, output metrics, min. 180 min, regression
+% to the mean); stability of profiles; clustering on physical metrics is missing.
 
-\section{Matchups en mismatches}
+Physical demands differ by role, but fixed positions are a coarse way to define
+roles. General positions hide important differences, for instance between a
+full-back and a wing-back, and assigning more specific roles by hand is
+laborious \citep{ju2023contextualised}. Several studies therefore derive roles
+from the data. PlayeRank clusters the average position of a player's actions in
+each match into a set of roles, allows players between two clusters to have a
+hybrid role, and lets a player's role change from match to match
+\citep{pappalardo2019playerank}. With tracking data, the formation of a team
+can be measured every few minutes and compared with a set of formation
+templates, so that every player receives a role per period of the match
+\citep{shaw2019dynamic}. Such roles have been used to build physical profiles
+from broadcast tracking data \citep{llana2022worth}.
+
+Once roles are known, players are compared within their role, because what
+counts as a good value differs strongly between roles
+\citep{pappalardo2019playerank}. A player's profile can then be expressed as a
+percentile relative to the other players in the same role
+\citep{llana2022worth}. The platform of the RBFA works in the same way: it
+rates metrics against players in the same position, competition and season,
+requires a minimum playing time and pulls small samples towards the average.
+Its metrics, however, mainly describe technical and tactical behaviour, and
+physical aspects only as output.
+
+Clustering is widely used in football analytics, for example to find roles or
+formations, but on technical and tactical features rather than physical ones
+\citep{herold2019machine}. None of the studies in this review groups players
+by their physical capacity, or compares a player's capacity with the demands
+of the role the player fulfils.
+
+% Source notes:
+%
+% - \citet{davis2024methodology}: distinction between derived indicators (counts,
+%   averages, no context) and model-based indicators. Stability of a
+%   player profile as a nearest-neighbour problem over consecutive seasons (via Decroos &
+%   Davis, 2019): is a player in season t+1 matched to his own profile of
+%   season t? Directly usable as a stability test for clusters/profiles (RQ1).
+%
+% - \citet{herold2019machine}: in the review of ML in football, unsupervised clustering
+%   (k-means, EM, PCA) is used as often as supervised classification, e.g. to extract roles of
+%   players per time window from tracking (via Bialkowski et al., 2014). Applications
+%   are technical-tactical; clustering on physical metrics does not appear in the review.
+%
+% - \citet{pappalardo2019playerank} (PlayeRank, Wyscout event data, 31 million events, 21,361
+%   players): roles per player per match via k-means on the centre of mass of his events;
+%   k = 8 chosen with the silhouette score (0.43), hybrid roles via soft clustering, and
+%   versatility as the entropy of roles over matches. Clustering on heatmaps gave
+%   worse clusters (silhouette < 0.2). Compares players only within their role. Template
+%   for the role and profile clustering of Task 3, but without physical or tracking features (proposed
+%   as an extension by the authors themselves).
+%
+% - \citet{shaw2019dynamic} (Barça Sports Analytics Summit; 180 matches, tracking 25 Hz):
+%   formation per window of 2 min of possession, in and out of possession separately, from the mean
+%   relative vectors between players. Distance between formations = Wasserstein distance after optimal
+%   player matching (Kuhn-Munkres) and scaling factor; hierarchical clustering yields 20 templates,
+%   new observations are assigned with Bayesian model selection and each player is given a
+%   role in the template. Basis of the roles in llana2022worth and the zones in llana2020right.
+%   Roles per period instead of fixed positions (Task 3); no quantitative validation.
+% - \citet{narizuka2018clustering} (preprint; 45 J1 League matches): formation as the
+%   adjacency matrix of the Delaunay triangulation of teammates, Ward clustering per second;
+%   across matches first a manual mean formation + role numbers. Clusters mainly show
+%   position switches. Delaunay including opponents (proposed by the authors) would
+%   indicate which attacker borders which defender: candidate for matchups (RQ2).
+%
+% - \citet{ju2023contextualised}: profiles per general position (e.g. 'wide defensive player')
+%   distort the physical demands of specialised roles (full-back vs. wing-back, CDM vs.
+%   CAM, one vs. two strikers). Roles were assigned manually (mean position, heatmap,
+%   video; kappa = 0.84); the authors name automatic role classification with ML as a necessary step.
+%   Argument to normalise per (clustered) role in Task 3 instead of per broad position.
+
+\section{Matchups and mismatches}
 \label{sec:lit-mismatches}
-% Topic D -> OV2
-% Wie staat tegenover wie (marking assignment), duelanalyse, ruimtecontrole (pitch control),
-% vergelijking op niveau van duel, linie en team.
-%
-% - Implementaties van pitch control (Fernandez & Bornn, 2018) en pressure zijn beschikbaar in
-%   \citet{oonk2026databallpy}; mogelijke bouwstenen voor mismatches op duel- en linieniveau.
-% - \citet{andrienko2017visual} (enkel abstract en drukdefinitie): druk als relatie tussen een
-%   verdediger en de bal of een tegenstander, met een ovale drukzone gericht naar de dreiging
-%   (9 m vóór, 3 m achter het doel, met experts bepaald); pressing = som van zulke relaties.
-%   De standaard drukmaat (ook in DataBallPy en het xG-model van Anzer & Bauer). Ze hangt enkel
-%   af van afstand en hoek: de drukzone laten afhangen van fysieke profielen is een optie (OV2).
-% - \citet{bekkers2025pressing} (preprint, enkel abstract; open source in unravelsports): druk
-%   per paar verdediger-aanvaller per frame, via de time-to-intercept uit Spearmans pitch
-%   control (snelheid, richting, reactietijd) en een logistische functie; neemt snelheid wel
-%   mee. Dezelfde vmax en reactietijd voor iedereen: met fysieke profielen wordt het een
-%   gepersonaliseerde drukmatrix, een directe kandidaat voor een duelmismatch (OV2).
-% - \citet{bauer2021data} (Bundesliga; 11.108 met experts gedefinieerde en door studenten
-%   gelabelde balverliezen uit 97 wedstrijden, toegepast op 4118 wedstrijden): XGBoost op 134
-%   features detecteert counterpressing (AUC 0,874), veel beter dan regels op basis van druk
-%   (Andrienko-regel 0,568). De snelheid van de heroverende ploeg 2 s na balverlies is een van de
-%   sterkste features: fysieke inzet zit in de kern van dit patroon. Geslaagde counterpressing
-%   (herovering <= 5 s) gaat samen met 6,27% schoten binnen 20 s, mislukte met 6,7% schoten tegen.
-%   Labelbetrouwbaarheid 82% begrenst het model (les voor Taak 7).
-% - \citet{spearman2017physics} (Sloan 2017; 38 wedstrijden van Crystal Palace, 2015/16): de
-%   oorsprong van pitch control met time-to-intercept. Per speler de tijd om het baltraject te
-%   bereiken (bewegingsvergelijking met vmax en amax, vanuit de huidige snelheid), een logistische
-%   onzekerheid sigma = 0,45 s en een controlesnelheid lambda = 4,30 1/s, gefit met maximum
-%   likelihood op passes: juiste ploeg 80,5%, juiste ontvanger 67,9% (onderschat de slaagkans:
-%   67,9% vs. 78,9%). vmax en amax zijn voor iedereen gelijk en niet gerapporteerd; sigma vangt
-%   'differing speeds, reaction times, and effort levels' globaal op. Precies daar kan een
-%   fysiek profiel in (OV1 -> OV2): vmax/amax (of A0/S0) per speler i.p.v. één waarde.
-% - \citet{pintelon2026aigestuurde} (masterproef UGent/RBFA, vertrouwelijk: citeren navragen)
-%   gebruikt Spearman-pitch control met time-to-intercept, maar met dezelfde vmax (5,0 m/s) en
-%   reactietijd (0,7 s) voor elke speler: een snelle aanvaller en een trage verdediger worden
-%   identiek gemodelleerd. Als verder onderzoek stelt ze gepersonaliseerde pitch control voor
-%   (topsnelheid, versnelling, vermoeidheid per speler uit tracking). Brug OV1 -> OV2: fysieke
-%   profielen als parameters van een duelmodel.
-% - \citet{martens2021space} (54 Bundesligawedstrijden, 25 Hz) doen dat al: ze vervangen de
-%   Gaussische invloed van Fernández & Bornn (2018), met dezelfde vmax voor iedereen, door een
-%   datagedreven bewegingsmodel per speler (waar kan hij na 0,2-5 s geraken, per snelheidsklasse;
-%   Brefeld et al., 2019). Invloedszones worden veel kleiner en realistischer (pitch control op de
-%   plek van een doelpunt 0,57 vs. -0,21); met space quality voorspellen ze beter of een balbezit
-%   in een schot eindigt. Sjabloon voor een duelmismatch: verschil in bereikbare ruimte tussen
-%   aanvaller en verdediger op basis van hun eigen bewegingsmodel (OV2).
-% - De parameters voor zo'n gepersonaliseerd model kunnen uit het versnelling-snelheidsprofiel
-%   van \citet{morin2021individual} komen: A0 en S0 per speler i.p.v. één vmax en reactietijd
-%   voor iedereen. Een duelmismatch = verschil in AS-profiel tussen aanvaller en verdediger.
-% - \citet{wu2023new} (manuscript, enkel abstract): pitch control uit de tijd die bal en spelers
-%   nodig hebben om een plek te bereiken, met huidige snelheid, versnelling en maximale snelheid,
-%   en expliciet met parameters voor spelerspecifieke maximale snelheid en versnelling; de ploeg
-%   met controle was in 91% van 5887 passes de ontvanger. Rechtstreeks bruikbaar om fysieke
-%   profielen in een duelmodel te stoppen (OV1 -> OV2).
-% - \citet{dick2022receive} (58 Bundesligawedstrijden, 38.851 passes): 'Availability' = kans dat
-%   een pass een ploegmaat bereikt zonder onderschept te worden, uit een geleerd balmodel en een
-%   bewegingsmodel (graph recurrent mixture density network) dat per verdediger de kans op
-%   onderschepping geeft. Beter dan een fysicamodel (bereikbaarheid AUC 0,913 vs. 0,892;
-%   Availability AUC 0,870) en beter dan 4 coaches in het voorspellen van de passuitkomst (0,889
-%   vs. 0,729-0,826). Maar: één bewegingsmodel ('the average player') en één lengte (1,9 m) voor
-%   iedereen; individuele waarden noemen de auteurs als uitbreiding. Onderschepping per
-%   verdediger-aanvaller is een duelmaat waar fysieke profielen in kunnen (OV2); de opzet met
-%   coaches is een sjabloon voor de expertvalidatie (Taak 7).
-%
-% - \citet{herold2019machine} beschrijven passmodellen die met een bewegingsmodel bepalen hoe
-%   snel een speler een punt bereikt (dominant regions, via Gudmundsson & Wolle, 2014 en Horton
-%   et al., 2015) en ghosting: een gemiddeld verdedigend gedrag leren en vergelijken met de
-%   werkelijke positie (via Le et al., 2017). Bouwstenen voor OV2: bereikbaarheid per speler en
-%   een referentie om afwijkingen in duels te meten.
-%
-% - \citet{fernandez2021framework} definiëren linies operationeel als 'dynamic pressure lines':
-%   complete-linkage clustering (k = 3) van de x-posities van een ploeg per moment, plus het
-%   aantal 'outplayed players' per actie. Met EPV-oppervlakken analyseren ze per formatie van de
-%   tegenstander waar Liverpool in de opbouw voordeel haalt (4-3-3 houdt hen het best buiten het
-%   blok) en per spelerpaar de waarde tussen Silva en zijn ploegmaats. Bruikbaar om linie- en
-%   duelniveau af te bakenen (OV2); spelerspecifieke kenmerken noemen ze zelf als ontbrekend.
-%
-% - \citet{ju2023tier}: fysiek-tactische interacties tussen tegenstanders op ploegniveau:
-%   'Support Play' van de ene ploeg correleert met 'Recovery Run' van de andere (r = 0,6-0,7).
-%   De auteurs stellen zelf voor om individuele duels te onderzoeken (bv. aanvallers vs.
-%   centrale verdedigers van de tegenstander): letterlijk de duelvraag van OV2.
-%
-% Wie dekt wie (marking assignment):
-% - \citet{groom2026machine} (preprint; 14.678 Premier League-corners, 2020/21-2023/24, 25 Hz):
-%   een covariate-dependent Hidden Markov Model leert zonder labels per frame of een verdediger
-%   een aanvaller (mandekking) of een zone dekt, per ploeg en type levering. Overgangen hangen af
-%   van afstand, relatieve snelheid, richting en lengte/gewicht, die ze opnemen 'to capture
-%   physical mismatches' (effect niet gerapporteerd). Daarop rolprofielen (o.a. switch rate) en
-%   rolgeconditioneerde ghosts. Eerste bron die matchups uit tracking afleidt: voorwaarde om een
-%   duelmismatch te meten (OV2); enkel corners, fysieke capaciteit (snelheid, acceleratie) ontbreekt.
-% - \citet{wang2024tacticai} (TacticAI, 7176 Premier League-corners): graph attention network
-%   met spelers als knopen (positie, snelheid, lengte, gewicht) voorspelt de eerste ontvanger
-%   (top-3 0,782) en de schotkans (F1 0,71), zoekt gelijkaardige corners op en genereert
-%   aanpassingen van de posities van één ploeg. Vijf experts van Liverpool FC konden de
-%   aanpassingen niet onderscheiden van echte corners (F1 0,60) en vonden ze in 90% van de
-%   situaties gunstig. Lengte en gewicht zijn de enige fysieke kenmerken; de expertstudie met
-%   vier taken is een sjabloon voor de evaluatie met RBFA-analisten (Taak 7).
-% - \citet{llana2020right} (Sloan 2020, FC Barcelona; 65 wedstrijden, tracking 25 fps): wijzen
-%   in open spel elke ruimte toe aan één verdediger: dynamische formatie (gemiddelde onderlinge
-%   vectoren over 2 min), herschaald en verschoven naar het blok op het moment van de pass, en
-%   Voronoi op die verwachte posities. Een 'pass in de rug' = ontvanger in de zone van een
-%   verdediger én dichter bij doel. Met de 'effective value added' (aandeel van de eind-EPV)
-%   tonen ze per verdediger waar een ploeg kwetsbaar is (bv. de backs van Tottenham), en welke
-%   centrale verdediger de ruimte achter de middenvelder dekt. Label-vrije matchup op zoneniveau
-%   voor open spel; fysieke kenmerken ontbreken: wordt een tragere verdediger vaker in de rug
-%   bespeeld? (OV2 -> OV3). Ook bron van de spelfasen in \citet{gregory2022influence}.
+% ~2 pages. Duel, line and team level (RBFA: 1v1, unit, team).
 
-\section{Koppeling met wedstrijdgebeurtenissen}
+A physical mismatch arises when a player faces an opponent who is clearly
+faster, stronger or more agile. Detecting one requires answering two
+questions: which players actually face each other, and how physical
+differences between them can be modelled.
+
+\subsection{Who plays against whom?}
+\label{sec:lit-matchups}
+% Who marks whom (set pieces, open play), zones and dynamic formations, lines.
+
+Who marks whom is not recorded in the data and has to be inferred. Most work
+focuses on corners, where the structure is clear. A recent model learns from
+tracking data, without manual labels, whether each defender marks an attacker
+or guards a zone at every moment of a corner \citep{groom2026machine}, and
+TacticAI predicts who will receive the ball at a corner from the positions,
+speed, height and weight of all players \citep{wang2024tacticai}. In open play,
+\citet{llana2020right} assign every part of the pitch to one defender based on
+the shape of the team, so that an attacker who receives the ball in that zone
+becomes that defender's direct opponent. This reveals, for example, which
+defenders are most often beaten by a pass in behind. Lines can be defined in a
+similar data-driven way, by grouping the players of a team by their position
+along the length of the pitch \citep{fernandez2021framework}.
+
+At team level, physical efforts of opponents are related: when one team makes
+more supporting runs, the other team makes more recovery runs. The authors
+suggest studying individual duels next, such as attackers against central
+defenders \citep{ju2023tier}. Apart from height and weight at corners, none of
+these approaches takes the physical qualities of the players into account.
+
+% Source notes:
+%
+% Who marks whom (marking assignment):
+% - \citet{groom2026machine} (preprint; 14,678 Premier League corners, 2020/21-2023/24, 25 Hz):
+%   a covariate-dependent Hidden Markov Model learns without labels, per frame, whether a defender
+%   marks an attacker (man marking) or a zone, per team and delivery type. Transitions depend
+%   on distance, relative speed, direction and height/weight, which they include 'to capture
+%   physical mismatches' (effect not reported). On top of that role profiles (e.g. switch rate) and
+%   role-conditioned ghosts. First source that derives matchups from tracking: prerequisite for measuring a
+%   duel mismatch (RQ2); corners only, physical capacity (speed, acceleration) is missing.
+% - \citet{wang2024tacticai} (TacticAI, 7176 Premier League corners): graph attention network
+%   with players as nodes (position, velocity, height, weight) predicts the first receiver
+%   (top-3 0.782) and the shot probability (F1 0.71), retrieves similar corners and generates
+%   adjustments of the positions of one team. Five experts from Liverpool FC could not distinguish the
+%   adjustments from real corners (F1 0.60) and found them favourable in 90% of the
+%   situations. Height and weight are the only physical features; the expert study with
+%   four tasks is a template for the evaluation with RBFA analysts (Task 7).
+% - \citet{llana2020right} (Sloan 2020, FC Barcelona; 65 matches, tracking 25 fps): in open play
+%   assign every space to one defender: dynamic formation (mean relative
+%   vectors over 2 min), rescaled and shifted to the block at the moment of the pass, and
+%   Voronoi on those expected positions. A 'pass in behind' = receiver in the zone of a
+%   defender and closer to goal. With the 'effective value added' (share of the final EPV)
+%   they show per defender where a team is vulnerable (e.g. the full-backs of Tottenham), and which
+%   central defender covers the space behind the midfielder. Label-free matchup at zone level
+%   for open play; physical features are missing: is a slower defender beaten in behind
+%   more often? (RQ2 -> RQ3). Also the source of the phases of play in \citet{gregory2022influence}.
+%
+% Lines and interactions between teams:
+% - \citet{fernandez2021framework} define lines operationally as 'dynamic pressure lines':
+%   complete-linkage clustering (k = 3) of the x positions of a team per moment, plus the
+%   number of 'outplayed players' per action. With EPV surfaces they analyse, per formation of the
+%   opponent, where Liverpool gains an advantage in the build-up (4-3-3 keeps them out of the
+%   block best) and, per player pair, the value between Silva and his teammates. Useful to delimit the line and
+%   duel level (RQ2); they themselves name player-specific features as missing.
+%
+% - \citet{ju2023tier}: physical-tactical interactions between opponents at team level:
+%   'Support Play' of one team correlates with 'Recovery Run' of the other (r = 0.6-0.7).
+%   The authors themselves suggest investigating individual duels (e.g. attackers vs.
+%   the opponent's central defenders): literally the duel question of RQ2.
+% - Delaunay network including opponents as a candidate for matchups: \citet{narizuka2018clustering}
+%   (see Section 2.3).
+
+\subsection{Physical differences between opponents}
+\label{sec:lit-fysieke-verschillen}
+% Who reaches a ball or space first (pitch control, time-to-intercept), pressure,
+% interception; most models use the same vmax/reaction time for everyone.
+
+The most common way to model physical interaction between players is
+\emph{pitch control}: for every location on the pitch, it estimates which team
+would reach a ball played there first. The original model computes, for every
+player, the time needed to reach the ball based on the current movement and a
+maximal speed and acceleration \citep{spearman2017physics}. These maximal
+values are the same for every player, and differences in speed or reaction
+time are only captured by a general uncertainty term. Measures of pressure and
+interception built on similar ideas share this limitation: they either depend
+only on distance and angle \citep{andrienko2017visual}, use the same speed and
+reaction time for every player \citep{bekkers2025pressing}, or rely on a
+movement model of an average player \citep{dick2022receive}. A recent overview
+names the lack of individual characteristics, such as maximum speed, as an
+open issue of these models \citep{olthof2026perspectives}.
+
+A few studies show that personalisation is possible.
+\citet{martens2021space} replace the uniform model by a movement model learned
+from the tracking data of each player, which results in smaller and more
+realistic zones of control, and a model proposed by \citet{wu2023new} explicitly
+includes a player-specific maximal speed and acceleration. Capacity measures
+such as the acceleration-speed profile of Section~\ref{sec:lit-capaciteit}
+could provide exactly these parameters. However, no study in this review
+defines a physical mismatch between two specific opponents, or tests whether
+such a mismatch affects the outcome of their duels.
+
+% Source notes:
+%
+% - Implementations of pitch control (Fernandez & Bornn, 2018) and pressure are available in
+%   \citet{oonk2026databallpy}; possible building blocks for mismatches at duel and line level.
+% - \citet{andrienko2017visual} (abstract and pressure definition only): pressure as a relation between a
+%   defender and the ball or an opponent, with an oval pressure zone oriented towards the threat
+%   (9 m in front, 3 m behind, towards goal, determined with experts); pressing = sum of such relations.
+%   The standard pressure measure (also in DataBallPy and the xG model of Anzer & Bauer). It only depends
+%   on distance and angle: making the pressure zone depend on physical profiles is an option (RQ2).
+% - \citet{bekkers2025pressing} (preprint, abstract only; open source in unravelsports): pressure
+%   per defender-attacker pair per frame, via the time-to-intercept from Spearman's pitch
+%   control (speed, direction, reaction time) and a logistic function; does take speed
+%   into account. The same vmax and reaction time for everyone: with physical profiles it becomes a
+%   personalised pressure matrix, a direct candidate for a duel mismatch (RQ2).
+% - \citet{bauer2021data} (Bundesliga; 11,108 ball losses defined with experts and
+%   labelled by students from 97 matches, applied to 4118 matches): XGBoost on 134
+%   features detects counterpressing (AUC 0.874), much better than rules based on pressure
+%   (Andrienko rule 0.568). The speed of the recovering team 2 s after the ball loss is one of the
+%   strongest features: physical effort is at the core of this pattern. Successful counterpressing
+%   (recovery <= 5 s) goes with 6.27% shots within 20 s, unsuccessful with 6.7% shots conceded.
+%   Label reliability of 82% limits the model (lesson for Task 7).
+% - \citet{spearman2017physics} (Sloan 2017; 38 matches of Crystal Palace, 2015/16): the
+%   origin of pitch control with time-to-intercept. Per player the time to reach the ball
+%   trajectory (equation of motion with vmax and amax, from the current velocity), a logistic
+%   uncertainty sigma = 0.45 s and a control rate lambda = 4.30 1/s, fitted with maximum
+%   likelihood on passes: correct team 80.5%, correct receiver 67.9% (underestimates the success rate:
+%   67.9% vs. 78.9%). vmax and amax are equal for everyone and not reported; sigma captures
+%   'differing speeds, reaction times, and effort levels' globally. That is exactly where a
+%   physical profile can come in (RQ1 -> RQ2): vmax/amax (or A0/S0) per player instead of one value.
+% - \citet{pintelon2026aigestuurde} (master's thesis UGent/RBFA, confidential: ask before citing)
+%   uses Spearman pitch control with time-to-intercept, but with the same vmax (5.0 m/s) and
+%   reaction time (0.7 s) for every player: a fast attacker and a slow defender are
+%   modelled identically. As future work she proposes personalised pitch control
+%   (top speed, acceleration, fatigue per player from tracking). Bridge RQ1 -> RQ2: physical
+%   profiles as parameters of a duel model.
+% - \citet{martens2021space} (54 Bundesliga matches, 25 Hz) already do this: they replace the
+%   Gaussian influence of Fernández & Bornn (2018), with the same vmax for everyone, by a
+%   data-driven movement model per player (where can he get to after 0.2-5 s, per speed class;
+%   Brefeld et al., 2019). Influence zones become much smaller and more realistic (pitch control at the
+%   location of a goal 0.57 vs. -0.21); with space quality they better predict whether a possession
+%   ends in a shot. Template for a duel mismatch: difference in reachable space between
+%   attacker and defender based on their own movement model (RQ2).
+% - The parameters for such a personalised model can come from the acceleration-speed profile
+%   of \citet{morin2021individual}: A0 and S0 per player instead of one vmax and reaction time
+%   for everyone. A duel mismatch = difference in AS profile between attacker and defender.
+% - \citet{wu2023new} (manuscript, abstract only): pitch control from the time the ball and players
+%   need to reach a location, with current speed, acceleration and maximal speed,
+%   and explicitly with parameters for player-specific maximal speed and acceleration; the team
+%   in control was the receiver in 91% of 5887 passes. Directly usable to plug physical
+%   profiles into a duel model (RQ1 -> RQ2).
+% - \citet{dick2022receive} (58 Bundesliga matches, 38,851 passes): 'Availability' = probability that
+%   a pass reaches a teammate without being intercepted, from a learned ball model and a
+%   movement model (graph recurrent mixture density network) that gives the interception probability
+%   per defender. Better than a physics model (reachability AUC 0.913 vs. 0.892;
+%   Availability AUC 0.870) and better than 4 coaches at predicting the pass outcome (0.889
+%   vs. 0.729-0.826). But: one movement model ('the average player') and one height (1.9 m) for
+%   everyone; the authors name individual values as an extension. Interception per
+%   defender-attacker is a duel measure into which physical profiles can be fed (RQ2); the set-up with
+%   coaches is a template for the expert validation (Task 7).
+%
+% - \citet{herold2019machine} describe pass models that use a movement model to determine how
+%   fast a player reaches a point (dominant regions, via Gudmundsson & Wolle, 2014 and Horton
+%   et al., 2015) and ghosting: learning average defensive behaviour and comparing it with the
+%   actual position (via Le et al., 2017). Building blocks for RQ2: reachability per player and
+%   a reference for measuring deviations in duels.
+
+\section{Physical performance and match outcome}
 \label{sec:lit-uitkomst}
-% Topic E -> OV3
-% Expected goals, waardering van acties, verband tussen fysieke output en uitkomst.
-%
-% - \citet{decroos2019actions} (VAEP; Wyscout, 11.565 wedstrijden uit 7 competities incl. de
-%   Belgische, 2012/13-2017/18): waarde van elke balactie = verandering in de kans om binnen 10
-%   acties te scoren min die op een tegendoelpunt (CatBoost op de laatste 3 acties; AUC 0,77 en
-%   0,73). Ratings per 90 min en per actietype. Open source (socceraction, SPADL). Bruikbare
-%   uitkomstmaat op eventdata voor OV3, maar enkel balacties: gedrag zonder bal en fysieke
-%   duels vallen erbuiten.
-%
-% - Keuze van de uitkomstmaat: \citet{bergkamp2019methodological} pleiten voor individuele,
-%   positiespecifieke prestatiematen (gewogen events, positiedata) i.p.v. prestatieniveau,
-%   en wijzen erop dat individuele prestatie afhangt van ploegmaats en tegenstanders.
-% - \citet{pintelon2026aigestuurde}: op 215.859 open-spelpasses uit 367 RBFA-interlands een
-%   gekalibreerd xG-model (AUC 0,817) en xPass-model (AUC 0,930) gecombineerd in een Expected
-%   Value per passoptie; Delta-EV en Decision Quality Score vergelijken de gespeelde met de beste
-%   pass. Toont dat een xG/EV-pijplijn op RBFA-tracking haalbaar is (mogelijke uitkomstmaat OV3),
-%   maar ook de grenzen: heuristische gewichten, geen matchcontext, geen formele expertvalidatie.
-% - \citet{davis2024methodology}: evalueer de indicator en het onderliggende model apart.
-%   Hoge correlatie met bestaande succesindicatoren (marktwaarde, speeltijd, goals) is geen
-%   goed doel; gebruik face validity, expertoordeel, betrouwbaarheid en een vooraf
-%   gepubliceerde voorspelling. Uitdagingen voor OV3: credit assignment, counterfactuals en
-%   interventies (coaches passen tactiek aan aan de stand). Splits data op wedstrijd/seizoen.
-% - \citet{herold2019machine} (review ML en aanvalsspel): eventstudies vinden vooral
-%   teampatronen en KPI's die succes voorspellen; trackingstudies zijn procesgericht (xG uit
-%   spatiotemporele context, off-ball scoring opportunity, passwaarde). Kritiek: veel studies
-%   voorspellen enkel de wedstrijduitslag, wat weinig bruikbaar is voor coaches. Argument om
-%   mismatches te koppelen aan kansen binnen een wedstrijd (OV3) i.p.v. aan de uitslag.
-% - \citet{pappalardo2019playerank}: gewichten voor 76 eventfeatures geleerd door met een
-%   lineaire SVM uit de opgetelde spelersvectoren van een ploeg winst vs. geen winst te
-%   voorspellen (AUC 0,89). Winst als proxy voor individuele prestatie; bij gebrek aan ground
-%   truth gevalideerd met scouts: 68% (meerderheid) tot 74% (unaniem) overeenkomst op paren
-%   spelers, hoger naarmate de rangafstand groter is. Opzet bruikbaar voor de expertvalidatie
-%   van profielen en mismatches (Taak 7).
-% - \citet{fernandez2021framework} (633 Premier League-wedstrijden, tracking 10 Hz): expected
-%   possession value EPV = E[volgende goal | trackingsnapshot], opgesplitst in actiekeuze x
-%   verwachte waarde van pass, balvoering en schot (deep learning, SoccerMap voor passoppervlakken).
-%   Alle componenten gekalibreerd (joint EPV: MSE 0,0078, ECE 0,0023), realtime haalbaar.
-%   EPV added per actie is een fijnmazigere uitkomstmaat dan xG alleen: kandidaat om mismatches
-%   te koppelen aan waardeverandering in het bezit (OV3); ECE/reliability plots voor Taak 7.
-% - \citet{groom2026machine}: contrafactische evaluatie van een matchup. De werkelijke positie
-%   van een verdediger wordt vergeleken met 'expected ghosts' die strikt een haalbare aanvaller
-%   dekken (Monte Carlo over de geleerde emissie); Group Coverage Advantage = beste ghost min
-%   werkelijke ontvangstkans. Een menselijke baseline (8 analisten, top-3 23,75%) tegenover
-%   GNN's (~48%) toont hoe je modellen tegenover experts zet (Taak 7). Sjabloon voor OV3:
-%   effect van een duel op een uitkomstmodel meten t.o.v. een realistisch alternatief.
-% - \citet{llana2022worth}: EPV added van een HI-run (EPV 2 s na de piek min EPV bij het begin
-%   van de versnelling) en een OLS-regressie met hoek, afstand en een dummy per speler geven de
-%   gemiddelde waarde die een speler met zijn HI-runs toevoegt. Het xG-verschil van een ploeg
-%   hangt niet duidelijk samen met meer lopen; de speelstijl wel. Eerste koppeling fysieke
-%   inspanning <-> waarde op SkillCorner-data (OV3), maar zonder onzekerheid of validatie.
-% - \citet{martens2021space}: space generation als ontvanger hangt sterk samen met npxG per 90
-%   (r = 0,66), als passer zwakker met xA (r = 0,21). Ze valideren ook met marktwaarde, wat
-%   \citet{davis2024methodology} afraden.
-% - \citet{anzer2021goal} (105.627 Bundesligaschoten, TRACAB 25 Hz): xG met XGBoost op features
-%   uit gesynchroniseerde tracking + events (druk, verdedigers en doelman in de schotlijn,
-%   snelheid van de schutter): AUC 0,823 vs. 0,772 met enkel eventfeatures; goed gekalibreerd
-%   (150 goals vs. 151,6 voorspeld). Expertvalidatie: analisten rangschikken features, coaches
-%   klasseren wedstrijden als (on)verdiend (> 85% overeenkomst). Uitkomstmaat voor OV3 en
-%   sjabloon voor Taak 7; lengte en sprongkracht als voorgestelde features voor kopballen.
+% ~1 page. Value of actions and chances (xG, VAEP, EPV), relationship between physical output and
+% success, choice and validation of an outcome measure.
 
-\section{Jeugdvoetbal, talentdetectie en ethiek}
-\label{sec:lit-jeugd}
-% Topic F -> context en ethische reflectie
-% Maturatie, relative age effect, talentidentificatie, gebruik van data van minderjarigen.
-%
-% Fysieke testen en het oordeel van coaches:
-% - \citet{gilson2026current} (enkel abstract; 331 elitejeugdspelers, 9-14 jaar): coachscores
-%   voor huidige prestatie en toekomstig potentieel hangen sterk samen (r = 0,70) en worden mee
-%   bepaald door sprint, sprong en richtingsverandering; de sprint (30 m) voorspelt beide scores.
-%   Fysieke capaciteiten sturen dus het oordeel van coaches: relevant voor de expertvalidatie
-%   (Taak 7) en voor de ethische reflectie (maturatiegevoelige kenmerken in talentoordelen).
-%
-% Expertoordeel vs. actuariële combinatie van informatie:
-% - \citet{peringa2025uniform}: Lens Model. Scouts combineren cues inconsistent en
-%   suboptimaal; het lineaire model van een scout is accurater dan de scout zelf
-%   (ra = .62, rm = .68, Re = .77). Argument voor consistente, gewogen profielscores
-%   i.p.v. een holistisch oordeel. Ook bruikbaar als opzet voor de expertvalidatie
-%   met RBFA-analisten (Taak 7).
-%
-% Relative age effect in de Belgische nationale ploegen:
-% - \citet{billen2022careers} (bachelorproef KU Leuven, niet peer-reviewed; RBFA-data, 29.631
-%   datapunten): significant RAE in U15-U18, niet in U19, U21 en de Rode Duivels; geen verschil
-%   per positie. Selectie bij de U21 (OR = 4.55) en de Olympische ploeg (OR = 6.89) voorspelt
-%   een selectie bij de Rode Duivels. Relevant: bij jeugdspelers kunnen maturiteit en
-%   geboortekwartaal fysieke profielen vertekenen (RBFA-project 'Futures'). Voorzichtig citeren.
-%
-% Methodologie van talentidentificatie:
-% - \citet{bergkamp2019methodological}: vier methodologische problemen vanuit de
-%   selectiepsychologie: (1) het criterium is meestal het prestatieniveau of de selectie zelf
-%   i.p.v. individuele wedstrijdprestatie; (2) geïsoleerde testen zijn low-fidelity 'signs',
-%   wedstrijdgedrag (event-/positiedata) zijn high-fidelity 'samples' en voorspellen beter;
-%   (3) range restriction in voorgeselecteerde groepen onderschat verbanden; (4) base rate
-%   en selectieratio bepalen de utiliteit (voorbeeld: r = .4 -> success ratio 5.3%).
-%   Relevant: fysieke profielen uit trackingdata = samples; bij RBFA-spelers (sterk
-%   voorgeselecteerd) zijn fysieke verschillen klein -> populatie expliciet vermelden;
-%   uitkomstmaat voor OV3 individueel en positiespecifiek kiezen en eerst valideren.
-% - \citet{bareli2024feudal} (enkel abstract): talentselectie combineert het subjectieve
-%   'coach's eye' en objectieve testformules; de auteurs pleiten voor big data / sport
-%   analytics als derde aanpak die beide verbindt. Hoogstens één zin context.
-% - \citet{barraclough2022methodological} (enkel abstract): narrative review over TID in
-%   teamsporten; pleit voor longitudinale, multidisciplinaire en ecologisch valide designs.
-%   Bevestigt \citet{bergkamp2019methodological}: fysieke profielen uit wedstrijden, opgevolgd
-%   over wedstrijden en seizoenen (OV1-stabiliteit).
-% - \citet{bennett2026talent}: real-time Delphi met 20 experts over 15 aanbevelingen voor TID/TD.
-%   90% vindt dat selectors hun intuïtie moeten aanvullen met gevalideerde objectieve data, maar
-%   die data moet betekenisvol en contextueel zijn (prestatiedata bevat 'te veel ruis'). Indicatoren
-%   longitudinaal opvolgen: 75% eens, maar slechts 10% haalbaar. Argument voor interpreteerbare
-%   profielen en een automatische pijplijn; Delphi-opzet (consensus = IQR <= 1.25) als optie
-%   voor de expertvalidatie met RBFA-analisten (Taak 7).
-%
-% Talentontwikkeling als dynamisch, niet-lineair proces:
-% - \citet{denhartigh2016dynamic} (enkel abstract): excellentie ontstaat niet uit specifieke
-%   componenten (aanleg, motivatie, training, coaching) maar uit hun voortdurende interacties in
-%   een idiosyncratisch, dynamisch netwerk; simulaties reproduceren de idiosyncratische trajecten
-%   en de sterk scheve verdeling van prestaties. Hoogstens één zin context: fysieke profielen van
-%   jeugdspelers zijn een momentopname, geen voorspelling van potentieel (OV1-stabiliteit, ethiek).
-%   Cijfers (bv. r vroeg <-> eindniveau) pas gebruiken na grondiger lezen.
-%
-% Beslissingsgedrag van selectors:
-% - \citet{johnston2025take} (enkel abstract): ontwikkelen en piloten een aanpak (Take Your
-%   Pick) om het beslissingsgedrag van selectors (coaches, scouts) te onderzoeken in een
-%   gesimuleerde selectieomgeving, en bespreken de methodologische uitdagingen om cognitieve
-%   'quirks' valide te meten. Relevant als context voor de expertvalidatie met RBFA-analisten
-%   (Taak 7): de opzet van de beoordelingstaak beïnvloedt het oordeel. Cijfers pas na lezen.
-%
-% Spelersselectie in jeugdacademies:
-% - \citet{kite2025player} (enkel abstract): narrative review over wat bekend is over het
-%   verbeteren van talentselectie in academievoetbal, met aandacht voor persoonlijke en
-%   systemische cognitieve biases die bepalen welke spelers ontwikkelingskansen krijgen.
-%   Relevant als context voor Lit. 2.6 en de ethische reflectie; bij grondiger lezen ook
-%   bruikbaar voor Lit. 2.1 (inconsistente fysieke predictoren) en OV2 (compensatiefenomeen).
-%
-% Selectiepsychologie:
-% - \citet{denhartigh2018selection} (review, enkel abstract): selectie in de sport berust meestal
-%   op een totaalindruk (klinisch oordeel), terwijl vaste beslisregels (actuarieel) vaak beter
-%   voorspellen; gedrag observeren in de echte sportcontext ('samples') voorspelt mogelijk beter
-%   dan losse tests ('signs'). Argument voor profielen uit wedstrijddata en een vaste combinatie
-%   van metrieken (cf. peringa2025uniform, bergkamp2019methodological).
-%
-% Cognitieve biases:
-% - \citet{mann2025framework} (enkel abstract): 38 biases die talentoordelen kunnen beïnvloeden,
-%   via clusteranalyse in vijf groepen (sequentieel, presentatie, cognitieve modellen,
-%   associatie, egocentrisch; bv. anchoring, framing, confirmation bias). Hoogstens context voor
-%   de opzet van de expertvalidatie (Taak 7) en de ethische reflectie.
-%
-% Vroege talentpromotie vs. duurzame ontwikkeling:
-% - \citet{lundberg2026evidence} (enkel abstract): perspectief vanuit de Zweedse context op de
-%   spanning tussen vroege talentpromotieprogramma's en inclusieve, langetermijnontwikkeling;
-%   evidence-based jeugdsportsystemen kunnen elite en brede deelname tegelijk dienen, zonder
-%   one-size-fits-all. Hoogstens één zin context (inleiding of Lit. 2.6): profielen van
-%   jeugdspelers niet gebruiken als vroeg selectie-instrument.
+To know whether a physical profile or mismatch matters, it has to be linked to
+what happens on the pitch. Many studies predict the final result of a match,
+but that is of little practical use to coaches \citep{herold2019machine}. Value models offer a finer alternative. Expected
+goals (xG) estimate the probability that a shot results in a goal, and become
+more accurate when tracking data add information such as the pressure on the
+shooter and the defenders between the ball and the goal \citep{anzer2021goal}.
+VAEP assigns a value to every on-ball action based on how it changes the
+chances of scoring and conceding \citep{decroos2019actions}, and expected
+possession value (EPV) does the same for every moment of a possession using
+tracking data \citep{fernandez2021framework}. Such models make it possible to
+measure whether a duel or a run changes the value of a situation, rather than
+only the result of the match.
 
-\section{Synthese}
+Studies that link physical performance to these outcomes are scarce. As
+discussed in Section~\ref{sec:lit-output}, the amount of running does not
+distinguish successful teams \citep{carling2013interpreting, ju2023tier}. One
+study used EPV to estimate the value that players add with their
+high-intensity runs, and found that a team's chance creation was related to its
+playing style rather than to how much it ran \citep{llana2022worth}. The value
+models themselves do not contain the physical capacity of the players: VAEP
+only covers on-ball actions, and xG and EPV use the positions and current
+movement of players, not what they are capable of. Whether physical mismatches
+help to explain the outcome of duels or the creation of chances is therefore
+an open question.
+
+Answering it also raises methodological issues. A new indicator should not be
+judged by how well it correlates with market value or playing time, but by its
+reliability, its face validity and the judgement of experts; moreover, data
+should be split by match or season rather than at random, because actions
+within the same match are not independent \citep{davis2024methodology}. Since
+there is no ground truth for profiles or mismatches, several studies validate
+their models with analysts, coaches or scouts \citep{pappalardo2019playerank,
+anzer2021goal, dick2022receive}.
+
+% Source notes:
+%
+% - \citet{decroos2019actions} (VAEP; Wyscout, 11,565 matches from 7 leagues incl. the
+%   Belgian one, 2012/13-2017/18): value of each on-ball action = change in the probability of scoring within 10
+%   actions minus that of conceding (CatBoost on the last 3 actions; AUC 0.77 and
+%   0.73). Ratings per 90 min and per action type. Open source (socceraction, SPADL). Usable
+%   outcome measure on event data for RQ3, but on-ball actions only: off-ball behaviour and physical
+%   duels fall outside it.
+%
+% - Choice of the outcome measure: \citet{bergkamp2019methodological} argue for individual,
+%   position-specific performance measures (weighted events, positional data) instead of performance level,
+%   and point out that individual performance depends on teammates and opponents.
+% - \citet{pintelon2026aigestuurde}: on 215,859 open-play passes from 367 RBFA internationals a
+%   calibrated xG model (AUC 0.817) and xPass model (AUC 0.930) combined into an Expected
+%   Value per pass option; Delta-EV and Decision Quality Score compare the played pass with the best
+%   pass. Shows that an xG/EV pipeline on RBFA tracking is feasible (possible outcome measure RQ3),
+%   but also the limits: heuristic weights, no match context, no formal expert validation.
+% - \citet{davis2024methodology}: evaluate the indicator and the underlying model separately.
+%   High correlation with existing success indicators (market value, playing time, goals) is not
+%   a good goal; use face validity, expert judgement, reliability and a pre-registered
+%   prediction. Challenges for RQ3: credit assignment, counterfactuals and
+%   interventions (coaches adapt tactics to the score). Split data by match/season.
+% - \citet{herold2019machine} (review of ML and attacking play): event studies mainly find
+%   team patterns and KPIs that predict success; tracking studies are process-oriented (xG from
+%   spatiotemporal context, off-ball scoring opportunity, pass value). Criticism: many studies
+%   only predict the match result, which is of little use to coaches. Argument to
+%   link mismatches to chances within a match (RQ3) instead of to the result.
+% - \citet{pappalardo2019playerank}: weights for 76 event features learned by predicting, with a
+%   linear SVM on the summed player vectors of a team, win vs. no win
+%   (AUC 0.89). Winning as a proxy for individual performance; in the absence of ground
+%   truth validated with scouts: 68% (majority) to 74% (unanimous) agreement on pairs of
+%   players, higher as the rank distance grows. Set-up usable for the expert validation
+%   of profiles and mismatches (Task 7).
+% - \citet{fernandez2021framework} (633 Premier League matches, tracking 10 Hz): expected
+%   possession value EPV = E[next goal | tracking snapshot], decomposed into action choice x
+%   expected value of pass, ball carry and shot (deep learning, SoccerMap for pass surfaces).
+%   All components calibrated (joint EPV: MSE 0.0078, ECE 0.0023), feasible in real time.
+%   EPV added per action is a finer-grained outcome measure than xG alone: candidate to link mismatches
+%   to the change in value of the possession (RQ3); ECE/reliability plots for Task 7.
+% - \citet{groom2026machine}: counterfactual evaluation of a matchup. The actual position
+%   of a defender is compared with 'expected ghosts' that strictly mark a feasible attacker
+%   (Monte Carlo over the learned emission); Group Coverage Advantage = best ghost minus
+%   actual reception probability. A human baseline (8 analysts, top-3 23.75%) versus
+%   GNNs (~48%) shows how to set models against experts (Task 7). Template for RQ3:
+%   measure the effect of a duel on an outcome model relative to a realistic alternative.
+% - \citet{llana2022worth}: EPV added of an HI run (EPV 2 s after the peak minus EPV at the start
+%   of the acceleration) and an OLS regression with angle, distance and a dummy per player give the
+%   average value a player adds with his HI runs. A team's xG difference is not
+%   clearly related to running more; playing style is. First link physical
+%   effort <-> value on SkillCorner data (RQ3), but without uncertainty or validation.
+% - \citet{martens2021space}: space generation as receiver is strongly related to npxG per 90
+%   (r = 0.66), as passer more weakly to xA (r = 0.21). They also validate with market value, which
+%   \citet{davis2024methodology} advise against.
+% - \citet{anzer2021goal} (105,627 Bundesliga shots, TRACAB 25 Hz): xG with XGBoost on features
+%   from synchronised tracking + events (pressure, defenders and goalkeeper in the shot line,
+%   speed of the shooter): AUC 0.823 vs. 0.772 with event features only; well calibrated
+%   (150 goals vs. 151.6 predicted). Expert validation: analysts rank features, coaches
+%   classify matches as (un)deserved (> 85% agreement). Outcome measure for RQ3 and
+%   template for Task 7; height and jumping power as proposed features for headers.
+%
+% Win probability as context:
+% - The win probability model used by Gregory et al.: \citet{robberechts2021bayesian} (top 5,
+%   12,758 training and 1826 test matches, event data): Bayesian Poisson model for future
+%   goals with time-dependent coefficients (score difference, Elo, cards, chances, xT, duels).
+%   Well calibrated, also towards the end (ECE 0.002 in the last 10% vs. 0.10-0.17 for LR/RF).
+%   Continuous context variable (finer than the score) to correct physical profiles or mismatches
+%   for (Task 3, RQ3).
+
+\section{Synthesis}
 \label{sec:lit-synthese}
-% Tabel met technieken: sterktes, beperkingen, benodigde data (= verifieerbaar resultaat Taak 1).
-% Welke technieken neem je mee naar het baselinemodel (Taak 3) en waarom?
-% Herformuleer de gaps en koppel ze expliciet aan OV1-OV3.
-% Methodologische aandachtspunten uit \citet{houtmeyers2021managing}: datareductie bij veel
-% gecorreleerde metrieken (bv. PCA), onzekerheid rapporteren, correlatie is geen causaliteit
-% (OV3), in-sample vs. out-of-sample evaluatie tegen overfitting.
-% Aanvullend uit \citet{davis2024methodology}: data in sport zijn niet i.i.d. (temporele
-% afhankelijkheid, subject consistency), dus groepsgewijs splitsen (walk-forward, per speler,
-% per competitie); Brier-score + reliability diagram wanneer kansen opgeteld of afgetrokken
-% worden; verificatie van het model naast geaggregeerde testmetrieken.
-% Uit \citet{herold2019machine}: vroege ML-studies in voetbal valideerden zelden met een
-% testset en gebruikten kleine samples; aanbevolen zijn grotere samples, train/test-splits,
-% een reproduceerbare methode (code delen, bv. op GitHub), interpreteerbare modellen i.p.v.
-% een black box, en samenwerking tussen computerwetenschappers, sportwetenschappers en
-% analisten.
-% Uit \citet{gregory2022influence}: fysieke metrieken per frame als verdeling bekijken i.p.v.
-% te aggregeren, en verdelingen vergelijken met de Wasserstein-afstand; bij zeer grote
-% steekproeven zegt een significante test weinig over praktische relevantie.
-% Uit \citet{olthof2026perspectives} (commentaar, KU Leuven + LJMU): overzicht van computationele
-%   aanpakken voor tactiek (xG/EPV, pitch control, ghosting, automatische detectie van formaties
-%   en fasen). Expliciet: 'current models do not take individual characteristics into account
-%   (e.g., differentiating players based on their maximum speed)' -> onderbouwt de gap van OV2.
-%   Trustworthy AI: interpreteerbare features en modellen, fairness, transparantie en
-%   overdraagbaarheid (modellen uit mannelijke topcompetities niet zomaar valide voor andere
-%   competities -> jeugd/RBFA-data). Samenwerking met domeinexperten (Taak 7).
-% Uit \citet{goes2021unlocking} (systematic review, 73 studies met positietracking over tactiek):
-%   sportwetenschap aggregeert vooral eenvoudige ploegfeatures (centroid) over een hele wedstrijd,
-%   computerwetenschap werkt met eventgebonden vensters en ML. Features op ploeg-, linie- en
-%   individueel niveau (cf. de drie niveaus van OV2); weinig consensus over de link met prestatie
-%   (OV3). Optische tracking volstaat voor posities (0-0,5 m) maar is minder nauwkeurig voor
-%   afstand bij richtingsveranderingen (via Mara et al., 2017): aandachtspunt voor Lit. 2.2.
 
-% Voorbeeld van een overzichtstabel:
+The literature reviewed in this chapter provides many building blocks for
+physical profiles and mismatches, but also leaves clear gaps. Two
+observations stand out.
+
+First, physical performance is mostly described as output, which depends on
+the match context and says little about success. Capacity measures avoid part
+of this problem, but have mainly been derived from GPS data in training, and it
+is unknown how many matches are needed before a capacity profile derived from
+match tracking data can be trusted. No study groups players by their physical
+capacity or relates it to the demands of their role.
+
+Second, the building blocks for detecting mismatches exist, but have not been
+combined. Methods to infer who faces whom are largely limited to corners or
+ignore physical qualities, and models of physical interaction, such as pitch
+control, give every player the same speed and acceleration. Personalised
+movement models show that individual differences can be included, but no
+study defines a physical mismatch between two opponents.
+
+The literature also yields some methodological lessons: split data by match or
+season rather than at random, judge metrics by their reliability and by expert
+judgement rather than by their correlation with success, prefer interpretable
+models, and work together with domain experts \citep{davis2024methodology,
+herold2019machine, olthof2026perspectives}. These gaps and lessons form the
+starting point for the research questions of this thesis.
+
+% Source notes:
+% Table of techniques: strengths, limitations, required data (= verifiable result of Task 1).
+% Which techniques do you take to the baseline model (Task 3) and why?
+% Rephrase the gaps and link them explicitly to RQ1-RQ3.
+% Methodological points of attention from \citet{houtmeyers2021managing}: data reduction with many
+% correlated metrics (e.g. PCA), report uncertainty, correlation is not causation
+% (RQ3), in-sample vs. out-of-sample evaluation against overfitting.
+% In addition from \citet{davis2024methodology}: data in sport are not i.i.d. (temporal
+% dependence, subject consistency), so split by group (walk-forward, per player,
+% per league); Brier score + reliability diagram when probabilities are added or subtracted;
+% verification of the model alongside aggregated test metrics.
+% From \citet{herold2019machine}: early ML studies in football rarely validated with a
+% test set and used small samples; recommended are larger samples, train/test splits,
+% a reproducible method (share code, e.g. on GitHub), interpretable models instead of
+% a black box, and collaboration between computer scientists, sports scientists and
+% analysts.
+% From \citet{gregory2022influence}: look at physical metrics per frame as a distribution instead of
+% aggregating them, and compare distributions with the Wasserstein distance; with very large
+% samples a significant test says little about practical relevance.
+% From \citet{olthof2026perspectives} (commentary, KU Leuven + LJMU): overview of computational
+%   approaches to tactics (xG/EPV, pitch control, ghosting, automatic detection of formations
+%   and phases). Explicitly: 'current models do not take individual characteristics into account
+%   (e.g., differentiating players based on their maximum speed)' -> supports the gap of RQ2.
+%   Trustworthy AI: interpretable features and models, fairness, transparency and
+%   transferability (models from men's top leagues are not automatically valid for other
+%   competitions -> youth/RBFA data). Collaboration with domain experts (Task 7).
+% From \citet{goes2021unlocking} (systematic review, 73 studies using positional tracking on tactics):
+%   sports science mainly aggregates simple team features (centroid) over a whole match,
+%   computer science works with event-bound windows and ML. Features at team, line and
+%   individual level (cf. the three levels of RQ2); little consensus on the link with performance
+%   (RQ3). Optical tracking is sufficient for positions (0-0.5 m) but less accurate for
+%   distance during changes of direction (via Mara et al., 2017): point of attention for Section 2.1.
+
+% Example of an overview table:
 % \begin{table}[htbp]
 %   \centering
-%   \caption{Overzicht van technieken uit de literatuur.}
+%   \caption{Overview of techniques from the literature.}
 %   \label{tab:lit-technieken}
 %   \begin{tabular}{@{}llll@{}}
 %     \toprule
-%     Techniek & Sterktes & Beperkingen & Benodigde data \\
+%     Technique & Strengths & Limitations & Required data \\
 %     \midrule
 %     ... & ... & ... & ... \\
 %     \bottomrule

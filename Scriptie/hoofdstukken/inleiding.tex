@@ -1,14 +1,109 @@
-\chapter{Inleiding}
+\chapter{Introduction}
 \label{ch:inleiding}
 
-% Context (data in het voetbal, RBFA), probleemstelling, doelstelling, onderzoeksvragen OV1-OV3, opbouw van de scriptie.
+% Context (data in football, RBFA), problem statement, objective, research questions RQ1-RQ3, structure of the thesis.
 %
-% Bronnen voor de context:
+% Sources for the context:
 % - \citet{houtmeyers2021managing}: framework descriptive -> diagnostic -> predictive ->
-%   prescriptive analytics in topsport; topsport is vandaag 'data-informed', niet 'data-driven'.
-%   Gebruik om de masterproef te positioneren: profielen (descriptive), mismatches <-> kansen
-%   (diagnostic/predictive), matchupadvies voor de staf (richting prescriptive).
-% - \citet{pintelon2026aigestuurde}: eerdere masterproef bij RBFA/IDLab die hetzelfde framework
-%   gebruikt en een prescriptief tactisch dashboard bouwt (pass- en looplijnadvies). Positioneer
-%   deze masterproef als de fysieke tegenhanger: zij modelleert beslissingen, deze proef de
-%   fysieke kenmerken die haar pitch control nog als uniform aanneemt.
+%   prescriptive analytics in elite sport; elite sport today is 'data-informed', not 'data-driven'.
+%   Use to position the thesis: profiles (descriptive), mismatches <-> chances
+%   (diagnostic/predictive), matchup advice for the staff (towards prescriptive).
+% - \citet{pintelon2026aigestuurde}: earlier master's thesis at RBFA/IDLab that uses the same framework
+%   and builds a prescriptive tactical dashboard (pass and running line advice). Position
+%   this thesis as the physical counterpart: she models decisions, this thesis the
+%   physical characteristics that her pitch control still assumes to be uniform.
+
+%
+% ---------------------------------------------------------------------------
+% Moved from the literature review (former section 'Youth football, talent detection and ethics',
+% topic F): context for the introduction and the ethical reflection.
+% ---------------------------------------------------------------------------
+% Topic F -> context and ethical reflection
+% Maturation, relative age effect, talent identification, use of data from minors.
+%
+% Physical tests and the judgement of coaches:
+% - \citet{gilson2026current} (abstract only; 331 elite youth players, 9-14 years): coach ratings
+%   for current performance and future potential are strongly related (r = 0.70) and are partly
+%   determined by sprint, jump and change of direction; the sprint (30 m) predicts both ratings.
+%   Physical capacities thus drive the judgement of coaches: relevant for the expert validation
+%   (Task 7) and for the ethical reflection (maturation-sensitive characteristics in talent judgements).
+%
+% Expert judgement vs. actuarial combination of information:
+% - \citet{peringa2025uniform}: Lens Model. Scouts combine cues inconsistently and
+%   suboptimally; the linear model of a scout is more accurate than the scout himself
+%   (ra = .62, rm = .68, Re = .77). Argument for consistent, weighted profile scores
+%   instead of a holistic judgement. Also usable as a set-up for the expert validation
+%   with RBFA analysts (Task 7).
+%
+% Relative age effect in the Belgian national teams:
+% - \citet{billen2022careers} (bachelor's thesis KU Leuven, not peer-reviewed; RBFA data, 29,631
+%   data points): significant RAE in U15-U18, not in U19, U21 and the Red Devils; no difference
+%   per position. Selection for the U21 (OR = 4.55) and the Olympic team (OR = 6.89) predicts
+%   a selection for the Red Devils. Relevant: for youth players maturity and
+%   birth quarter can bias physical profiles (RBFA project 'Futures'). Cite with caution.
+%
+% Methodology of talent identification:
+% - \citet{bergkamp2019methodological}: four methodological problems from the perspective of
+%   selection psychology: (1) the criterion is usually the performance level or the selection itself
+%   instead of individual match performance; (2) isolated tests are low-fidelity 'signs',
+%   match behaviour (event/positional data) are high-fidelity 'samples' and predict better;
+%   (3) range restriction in preselected groups underestimates relationships; (4) base rate
+%   and selection ratio determine the utility (example: r = .4 -> success ratio 5.3%).
+%   Relevant: physical profiles from tracking data = samples; for RBFA players (strongly
+%   preselected) physical differences are small -> state the population explicitly;
+%   choose the outcome measure for RQ3 individually and position-specifically, and validate it first.
+% - \citet{bareli2024feudal} (abstract only): talent selection combines the subjective
+%   'coach's eye' and objective test formulas; the authors argue for big data / sport
+%   analytics as a third approach that connects both. At most one sentence of context.
+% - \citet{barraclough2022methodological} (abstract only): narrative review on TID in
+%   team sports; argues for longitudinal, multidisciplinary and ecologically valid designs.
+%   Confirms \citet{bergkamp2019methodological}: physical profiles from matches, followed
+%   over matches and seasons (RQ1 stability).
+% - \citet{bennett2026talent}: real-time Delphi with 20 experts on 15 recommendations for TID/TD.
+%   90% think selectors should complement their intuition with validated objective data, but
+%   those data must be meaningful and contextual (performance data contain 'too much noise'). Following
+%   indicators longitudinally: 75% agree, but only 10% feasible. Argument for interpretable
+%   profiles and an automatic pipeline; Delphi set-up (consensus = IQR <= 1.25) as an option
+%   for the expert validation with RBFA analysts (Task 7).
+%
+% Talent development as a dynamic, non-linear process:
+% - \citet{denhartigh2016dynamic} (abstract only): excellence does not arise from specific
+%   components (aptitude, motivation, training, coaching) but from their continuous interactions in
+%   an idiosyncratic, dynamic network; simulations reproduce the idiosyncratic trajectories
+%   and the strongly skewed distribution of performance. At most one sentence of context: physical profiles of
+%   youth players are a snapshot, not a prediction of potential (RQ1 stability, ethics).
+%   Use figures (e.g. r early <-> final level) only after reading more thoroughly.
+%
+% Decision behaviour of selectors:
+% - \citet{johnston2025take} (abstract only): develop and pilot an approach (Take Your
+%   Pick) to study the decision behaviour of selectors (coaches, scouts) in a
+%   simulated selection environment, and discuss the methodological challenges of validly measuring cognitive
+%   'quirks'. Relevant as context for the expert validation with RBFA analysts
+%   (Task 7): the set-up of the rating task influences the judgement. Figures only after reading.
+%
+% Player selection in youth academies:
+% - \citet{kite2025player} (abstract only): narrative review of what is known about
+%   improving talent selection in academy football, with attention to personal and
+%   systemic cognitive biases that determine which players get development opportunities.
+%   Relevant as context for the introduction and the ethical reflection; after more thorough reading also
+%   usable for Section 2.2 of the literature review (inconsistent physical predictors) and RQ2 (compensation phenomenon).
+%
+% Selection psychology:
+% - \citet{denhartigh2018selection} (review, abstract only): selection in sport is usually based
+%   on an overall impression (clinical judgement), whereas fixed decision rules (actuarial) often predict
+%   better; observing behaviour in the real sport context ('samples') possibly predicts better
+%   than isolated tests ('signs'). Argument for profiles from match data and a fixed combination
+%   of metrics (cf. peringa2025uniform, bergkamp2019methodological).
+%
+% Cognitive biases:
+% - \citet{mann2025framework} (abstract only): 38 biases that can influence talent judgements,
+%   grouped via cluster analysis into five groups (sequential, presentation, cognitive models,
+%   association, egocentric; e.g. anchoring, framing, confirmation bias). At most context for
+%   the set-up of the expert validation (Task 7) and the ethical reflection.
+%
+% Early talent promotion vs. sustainable development:
+% - \citet{lundberg2026evidence} (abstract only): perspective from the Swedish context on the
+%   tension between early talent promotion programmes and inclusive, long-term development;
+%   evidence-based youth sport systems can serve elite and broad participation at the same time, without
+%   one-size-fits-all. At most one sentence of context (introduction): do not use profiles of
+%   youth players as an early selection instrument.
