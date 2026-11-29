@@ -33,6 +33,12 @@
 %   weinig onderscheidend; het tactische doel van de run wel (OV1). Kanttekening: per minuut
 %   effectieve speeltijd verdwijnen de verschillen, en gecontextualiseerde acties variëren sterk
 %   van wedstrijd tot wedstrijd (CV 48% vs. 13% voor HI-afstand).
+% - \citet{ju2023contextualised} (zelfde 50 EPL-wedstrijden, 244 spelers): dezelfde codering per
+%   5 algemene en 11 gespecialiseerde rollen. Elke rol heeft een eigen fysiek-tactisch profiel
+%   (COP: Run in Behind en Close Down/Press, WDP: Over/Underlap, CDP: Covering). Algemene
+%   posities over- of onderschatten de eisen: FB 34% minder en WB 15% meer HI-afstand dan 'WDP',
+%   CDM 30% minder dan 'CMP'. CV van wedstrijd tot wedstrijd 21-22% (HI-afstand) en 62-67%
+%   (gecontextualiseerde acties): stabiliteit wordt moeilijk (OV1).
 %
 % - \citet{llana2022worth} (preprint; SkillCorner broadcast tracking + StatsBomb, ~70% van de
 %   Big-5 2020/21): automatiseert die contextualisering. HI-runs (> 21 km/u) worden gekoppeld aan
@@ -50,6 +56,18 @@
 %   Betrouwbaar tussen twee periodes van twee weken (SEM 3,3% voor S0, 5,4% voor A0) en met grote
 %   verschillen tussen spelers. Interpreteerbare capaciteitsmaten voor de profielen (OV1) en
 %   rechtstreeks in te vullen in de time-to-intercept van pitch control en drukmaten (OV2).
+% - \citet{alonsocallejo2022effect} (25 spelers van een Spaanse tweedeklasser, GPS 18 Hz, 6
+%   microcycli): AS-profiel per sessie volgens Morin. Op de wedstrijddag zijn A0, ACCmax en Smax
+%   significant hoger dan op elke trainingsdag (A0 ~8,3-8,7 vs. ~5,7-6,6 m/s^2; S0 ~9,2-9,5 m/s);
+%   de lichtste trainingsdag (MD-2) het laagst. Centrale verdedigers het hoogst in versnelling,
+%   flankspelers in snelheid (Smax 8,82 vs. 7,96 m/s voor middenvelders). Profielen hangen dus af
+%   van de context: uit wedstrijddata halen en over meerdere wedstrijden aggregeren (OV1).
+% - \citet{olivalozano2020acceleration} (23 spelers, LaLiga 123, 13 wedstrijden, GPS 10 Hz):
+%   versnellings- (> 3 m/s^2) en sprintprofielen (> 24 km/u) per positie. Flankmiddenvelders het
+%   hoogst (34,9 versnellingen en 64,5 vertragingen met hoge intensiteit, 15,9 sprints, Vmax 32,0
+%   km/u), middenvelders het minst sprints (4,6) en laagste Vmax (28,5 km/u). Alle posities
+%   vertragen vaker hard dan ze hard versnellen; versnellingen starten rond 5-6 km/u. Versnelling,
+%   vertraging en sprint als aparte dimensies van een profiel (OV1).
 
 \section{Meten van fysieke prestaties}
 \label{sec:lit-meten}
@@ -128,6 +146,25 @@
 %   slechtere clusters (silhouette < 0,2). Vergelijkt spelers enkel binnen hun rol. Sjabloon
 %   voor de rol- en profielclustering van Taak 3, maar zonder fysieke of trackingfeatures (door
 %   de auteurs zelf als uitbreiding voorgesteld).
+%
+% - \citet{shaw2019dynamic} (Barça Sports Analytics Summit; 180 wedstrijden, tracking 25 Hz):
+%   formatie per venster van 2 min balbezit, in en uit balbezit apart, uit de gemiddelde
+%   onderlinge vectoren tussen spelers. Afstand tussen formaties = Wasserstein-afstand na optimale
+%   spelerkoppeling (Kuhn-Munkres) en schaalfactor; hiërarchische clustering geeft 20 sjablonen,
+%   nieuwe observaties worden met Bayesiaanse modelselectie toegewezen en elke speler krijgt een
+%   rol in het sjabloon. Basis van de rollen in llana2022worth en de zones in llana2020right.
+%   Rollen per periode i.p.v. vaste posities (Taak 3); geen kwantitatieve validatie.
+% - \citet{narizuka2018clustering} (preprint; 45 J1 League-wedstrijden): formatie als
+%   adjacentiematrix van de Delaunay-triangulatie van ploegmaats, Ward-clustering per seconde;
+%   over wedstrijden heen eerst manueel een gemiddelde formatie + rolnummers. Clusters tonen
+%   vooral positiewissels. Delaunay mét tegenstanders (door de auteurs voorgesteld) zou
+%   aangeven welke aanvaller aan welke verdediger grenst: kandidaat voor matchups (OV2).
+%
+% - \citet{ju2023contextualised}: profielen per algemene positie (bv. 'wide defensive player')
+%   vertekenen de fysieke eisen van gespecialiseerde rollen (full-back vs. wing-back, CDM vs.
+%   CAM, één vs. twee spitsen). Rollen werden manueel toegekend (gemiddelde positie, heatmap,
+%   video; kappa = 0,84); de auteurs noemen automatische rolclassificatie met ML als nodige stap.
+%   Argument om in Taak 3 per (geclusterde) rol te normaliseren i.p.v. per brede positie.
 
 \section{Matchups en mismatches}
 \label{sec:lit-mismatches}
@@ -154,6 +191,14 @@
 %   sterkste features: fysieke inzet zit in de kern van dit patroon. Geslaagde counterpressing
 %   (herovering <= 5 s) gaat samen met 6,27% schoten binnen 20 s, mislukte met 6,7% schoten tegen.
 %   Labelbetrouwbaarheid 82% begrenst het model (les voor Taak 7).
+% - \citet{spearman2017physics} (Sloan 2017; 38 wedstrijden van Crystal Palace, 2015/16): de
+%   oorsprong van pitch control met time-to-intercept. Per speler de tijd om het baltraject te
+%   bereiken (bewegingsvergelijking met vmax en amax, vanuit de huidige snelheid), een logistische
+%   onzekerheid sigma = 0,45 s en een controlesnelheid lambda = 4,30 1/s, gefit met maximum
+%   likelihood op passes: juiste ploeg 80,5%, juiste ontvanger 67,9% (onderschat de slaagkans:
+%   67,9% vs. 78,9%). vmax en amax zijn voor iedereen gelijk en niet gerapporteerd; sigma vangt
+%   'differing speeds, reaction times, and effort levels' globaal op. Precies daar kan een
+%   fysiek profiel in (OV1 -> OV2): vmax/amax (of A0/S0) per speler i.p.v. één waarde.
 % - \citet{pintelon2026aigestuurde} (masterproef UGent/RBFA, vertrouwelijk: citeren navragen)
 %   gebruikt Spearman-pitch control met time-to-intercept, maar met dezelfde vmax (5,0 m/s) en
 %   reactietijd (0,7 s) voor elke speler: een snelle aanvaller en een trage verdediger worden
@@ -213,11 +258,27 @@
 %   aanpassingen niet onderscheiden van echte corners (F1 0,60) en vonden ze in 90% van de
 %   situaties gunstig. Lengte en gewicht zijn de enige fysieke kenmerken; de expertstudie met
 %   vier taken is een sjabloon voor de evaluatie met RBFA-analisten (Taak 7).
+% - \citet{llana2020right} (Sloan 2020, FC Barcelona; 65 wedstrijden, tracking 25 fps): wijzen
+%   in open spel elke ruimte toe aan één verdediger: dynamische formatie (gemiddelde onderlinge
+%   vectoren over 2 min), herschaald en verschoven naar het blok op het moment van de pass, en
+%   Voronoi op die verwachte posities. Een 'pass in de rug' = ontvanger in de zone van een
+%   verdediger én dichter bij doel. Met de 'effective value added' (aandeel van de eind-EPV)
+%   tonen ze per verdediger waar een ploeg kwetsbaar is (bv. de backs van Tottenham), en welke
+%   centrale verdediger de ruimte achter de middenvelder dekt. Label-vrije matchup op zoneniveau
+%   voor open spel; fysieke kenmerken ontbreken: wordt een tragere verdediger vaker in de rug
+%   bespeeld? (OV2 -> OV3). Ook bron van de spelfasen in \citet{gregory2022influence}.
 
 \section{Koppeling met wedstrijdgebeurtenissen}
 \label{sec:lit-uitkomst}
 % Topic E -> OV3
 % Expected goals, waardering van acties, verband tussen fysieke output en uitkomst.
+%
+% - \citet{decroos2019actions} (VAEP; Wyscout, 11.565 wedstrijden uit 7 competities incl. de
+%   Belgische, 2012/13-2017/18): waarde van elke balactie = verandering in de kans om binnen 10
+%   acties te scoren min die op een tegendoelpunt (CatBoost op de laatste 3 acties; AUC 0,77 en
+%   0,73). Ratings per 90 min en per actietype. Open source (socceraction, SPADL). Bruikbare
+%   uitkomstmaat op eventdata voor OV3, maar enkel balacties: gedrag zonder bal en fysieke
+%   duels vallen erbuiten.
 %
 % - Keuze van de uitkomstmaat: \citet{bergkamp2019methodological} pleiten voor individuele,
 %   positiespecifieke prestatiematen (gewogen events, positiedata) i.p.v. prestatieniveau,
@@ -342,6 +403,12 @@
 %   Relevant als context voor Lit. 2.6 en de ethische reflectie; bij grondiger lezen ook
 %   bruikbaar voor Lit. 2.1 (inconsistente fysieke predictoren) en OV2 (compensatiefenomeen).
 %
+% Cognitieve biases:
+% - \citet{mann2025framework} (enkel abstract): 38 biases die talentoordelen kunnen beïnvloeden,
+%   via clusteranalyse in vijf groepen (sequentieel, presentatie, cognitieve modellen,
+%   associatie, egocentrisch; bv. anchoring, framing, confirmation bias). Hoogstens context voor
+%   de opzet van de expertvalidatie (Taak 7) en de ethische reflectie.
+%
 % Vroege talentpromotie vs. duurzame ontwikkeling:
 % - \citet{lundberg2026evidence} (enkel abstract): perspectief vanuit de Zweedse context op de
 %   spanning tussen vroege talentpromotieprogramma's en inclusieve, langetermijnontwikkeling;
@@ -369,6 +436,19 @@
 % Uit \citet{gregory2022influence}: fysieke metrieken per frame als verdeling bekijken i.p.v.
 % te aggregeren, en verdelingen vergelijken met de Wasserstein-afstand; bij zeer grote
 % steekproeven zegt een significante test weinig over praktische relevantie.
+% Uit \citet{olthof2026perspectives} (commentaar, KU Leuven + LJMU): overzicht van computationele
+%   aanpakken voor tactiek (xG/EPV, pitch control, ghosting, automatische detectie van formaties
+%   en fasen). Expliciet: 'current models do not take individual characteristics into account
+%   (e.g., differentiating players based on their maximum speed)' -> onderbouwt de gap van OV2.
+%   Trustworthy AI: interpreteerbare features en modellen, fairness, transparantie en
+%   overdraagbaarheid (modellen uit mannelijke topcompetities niet zomaar valide voor andere
+%   competities -> jeugd/RBFA-data). Samenwerking met domeinexperten (Taak 7).
+% Uit \citet{goes2021unlocking} (systematic review, 73 studies met positietracking over tactiek):
+%   sportwetenschap aggregeert vooral eenvoudige ploegfeatures (centroid) over een hele wedstrijd,
+%   computerwetenschap werkt met eventgebonden vensters en ML. Features op ploeg-, linie- en
+%   individueel niveau (cf. de drie niveaus van OV2); weinig consensus over de link met prestatie
+%   (OV3). Optische tracking volstaat voor posities (0-0,5 m) maar is minder nauwkeurig voor
+%   afstand bij richtingsveranderingen (via Mara et al., 2017): aandachtspunt voor Lit. 2.2.
 
 % Voorbeeld van een overzichtstabel:
 % \begin{table}[htbp]
