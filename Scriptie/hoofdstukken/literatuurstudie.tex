@@ -25,6 +25,28 @@
 %   middenvelders zijn het gelijkmatigst. De fysieke eisen van een rol hangen dus sterk af van
 %   de fase: relevant om de eisen per rol te bepalen (OV1). Tortuositeit (hoe krom een loopbaan
 %   is over 3 s) is een kandidaat-maat voor richtingsverandering.
+% - \citet{giles2020machine} (tennis, Hawk-Eye 25 Hz): richtingsveranderingen van gemiddelde en
+%   hoge intensiteit automatisch detecteren. Drie experts labelen op video (1494 COD met volledige
+%   overeenkomst), random forest op 1128 features uit afstand, hoekverandering, snelheid en
+%   versnelling, gevolgd door piekdetectie met een hoekdrempel van 20 graden: F1 0,73 buiten de
+%   steekproef (hoge intensiteit 0,77). Sjabloon om COD in voetbal uit tracking te meten (OV1).
+%
+% - \citet{bradley2011effect} (EPL 2006/07, 20 wedstrijden, ProZone): formatie verandert het
+%   totale (VHI-)volume niet, wel de verdeling met/zonder bal (4-5-1: 312 m VHI met bal vs. ~420 m
+%   in 4-4-2/4-3-3, maar ~19% meer zonder bal) en de eisen van rollen (aanvallers in 4-3-3 28-32%
+%   meer HI). Rolprofielen per formatie en per balbezitfase bekijken (OV1).
+% - \citet{baptista2019comparison} (Noorse eersteklasser, 15 thuiswedstrijden, LPM 20 Hz): per
+%   positie nauwelijks verschil tussen 1-4-5-1 en 1-3-5-2; centrale verdedigers in een
+%   viermansverdediging meer HIR-acties (36 vs. 28, r = 0,37), wingbacks in 3-5-2 iets meer
+%   HIR-afstand. Formatie is context voor rolprofielen, maar het effect is klein t.o.v. de
+%   variatie tussen wedstrijden; formaties werden subjectief bepaald.
+%
+% - \citet{carling2013interpreting} (opiniestuk, Sports Med): pleit voor een pragmatische
+%   interpretatie van time-motion-data. Lager gerangschikte ploegen lopen meer op hoge snelheid;
+%   positieverschillen die absoluut groot lijken (flankmiddenvelders 1214 vs. centrale verdedigers
+%   603 m > 19,8 km/u) krimpen relatief t.o.v. de totale afstand (bv. 8,1 vs. 10,5% voor centrale
+%   en flankmiddenvelders); vermoeidheid is moeilijk aan te tonen zonder confounders
+%   (balspeeltijd, stand). Profielen ook relatief en t.o.v. de capaciteit van de speler bekijken.
 %
 % - \citet{ju2023tier} (EPL 2018/19, 50 wedstrijden, HI > 19,8 km/u manueel gecodeerd naar
 %   tactisch doel): totale HI-afstand verschilt niet tussen top 5 en de rest (~7100-7800 m),
@@ -68,6 +90,12 @@
 %   km/u), middenvelders het minst sprints (4,6) en laagste Vmax (28,5 km/u). Alle posities
 %   vertragen vaker hard dan ze hard versnellen; versnellingen starten rond 5-6 km/u. Versnelling,
 %   vertraging en sprint als aparte dimensies van een profiel (OV1).
+% - \citet{sonderegger2016challenge} (72 Zwitserse U18-spelers, LPM): de maximale versnelling
+%   daalt lineair met de beginsnelheid (6,0 m/s^2 vanuit stilstand, 2,3 vanuit ~17 km/u; r = -0,98).
+%   Een vaste drempel van 3 m/s^2 is dus 50% van het maximum vanuit stilstand maar bijna maximaal
+%   vanuit 15 km/u. Voorstel: percentage acceleration t.o.v. de maximale versnelling bij die
+%   beginsnelheid. Zelfde verband als het AS-profiel van Morin: intensiteit relatief t.o.v. de
+%   eigen capaciteit uitdrukken (OV1).
 
 \section{Meten van fysieke prestaties}
 \label{sec:lit-meten}
@@ -94,6 +122,36 @@
 %   balspeeltijd). Fysieke indicatoren hangen af van context: formatie (back three vs. back
 %   four), thuis/uit, veldconditie, stand en tegenstander. Betrouwbaarheid meten door een
 %   indicator over twee helften van de data of opeenvolgende seizoenen te correleren.
+% - \citet{mortensen2020estimating} (preprint; Chelsea 2014/15, multicamera met gesimuleerde
+%   broadcastcamera): spelers zijn 20-60% van de tijd buiten beeld (verdedigers het meest). Hun
+%   metrieken buiten beeld voorspellen werkt goed voor volumes (totale afstand CV 0,05), maar
+%   minder voor zeldzame high-intensity metrieken (very high-speed afstand CV 0,31); een simpele
+%   schaling is vertekend. Piek-snelheden vielen altijd in beeld. Relevant voor SkillCorner.
+% - \citet{wu2023calculation} (short communication; CSL optisch 10 Hz, NFL GPS 10 Hz): snelheid als
+%   centrale differentie over +/- Delta frames. Met Delta = 1 schommelt de snelheid onrealistisch
+%   (coördinaten afgerond op 0,1 m); Delta = 4 (0,8 s) werkt voor voetbal; versnelling vraagt een
+%   groter venster dan snelheid. De afleiding bepaalt topsnelheid en versnelling mee: venster
+%   kiezen, rapporteren en de methode van de leverancier opvragen (Lit. 2.2, OV1).
+% - \citet{lagopenas2012role} (kort overzicht): stand, sterkte van de tegenstander en thuis/uit
+%   (en hun interactie) beïnvloeden fysieke output; spelers reguleren hun inspanning. Cijfers
+%   vooral secundair (Lago et al., 2010: afstand > 23 km/u tot 31% verschil naargelang context).
+%   Context als confounder bij profielen en bij de koppeling met uitkomsten (OV1, OV3).
+% - \citet{phatak2022context} (top-5-competities, seizoensstatistieken per ploeg): defensieve KPI's
+%   (blocks, tackles + interceptions) gedeeld door de tijd zonder bal keren van richting t.o.v.
+%   xGA: ruw +1 SD blocks -> +11 xGA, genormaliseerd -> -4 xGA. Zonder normalisatie meet je vooral
+%   ploegsterkte. Argument om fase-specifieke (fysieke) metrieken per tijd in die fase te
+%   normaliseren, zoals llana2022worth per 30 min in/uit balbezit (OV1, Taak 3).
+% - \citet{carling2016match} (Ligue 1, 12 spelers, 207 observaties): CV van wedstrijd tot wedstrijd
+%   per speler: high-speed running ~20% (11-26% per speler), sprint 37%, met/zonder balbezit
+%   26-32%, piek-5-min 24%; dalingen (vermoeidheid) 37-143%. Afstand >= 80% van de eigen maximale
+%   aerobe snelheid: CV 11,8%. Individuele drempels geven stabielere indicatoren; clubs moeten
+%   variabiliteit in hun eigen spelers meten (stabiliteitstest OV1, Taak 7).
+% - \citet{franks2016meta} (NBA en NHL): meta-metrieken om metrieken zelf te evalueren:
+%   discriminatie (welk deel van de verschillen tussen spelers is geen toeval), stabiliteit
+%   (blijft de waarde van een speler gelijk over seizoenen, na aftrek van toeval) en
+%   onafhankelijkheid (1 - R^2 t.o.v. de andere metrieken). Metrieken per minuut zijn
+%   stabieler, totalen discriminerender; shrinkage (empirical Bayes) verbetert beide. Direct
+%   bruikbaar voor de stabiliteitstest van fysieke profielen (OV1, Taak 7).
 %   Onderbouwt de normalisatiekeuzes van Taak 3 en de stabiliteitstest van OV1.
 %
 % - \citet{gregory2022influence}: spelfase (build-up, progression, finishing, met en zonder
@@ -121,6 +179,12 @@
 %   vertraging (Ave Acc/Dec) het meest (CV 1,2-6,5%) en is even gevoelig voor positieverschillen. Piekperiodes van snelheid en
 %   versnelling vallen bij korte vensters niet samen: aparte profieldimensies (OV1). Fabrikanten
 %   zijn niet uitwisselbaar: databronnen niet zomaar mengen. Kanttekening: GPS, geen voetbal.
+% - \citet{delaney2018modelling} (zelfde eerste auteur; 24 A-League-spelers, 434 observaties, GPS
+%   10 Hz): piekintensiteit over voortschrijdende vensters van 1-10 min volgt een power law
+%   (r = 0,97-0,98). Piek over 1 min ~173-196 m/min en 45-62 m/min high-speed; backs het hoogst
+%   in AveAcc, centrale verdedigers het laagst in afstand en metabolic power. De daling met de
+%   duur (helling ~ -0,16 tot -0,20) is voor alle posities nagenoeg gelijk. Piek en daling als
+%   twee parameters per speler (OV1).
 
 \section{Spelersprofielen en rolclustering}
 \label{sec:lit-profielen}
@@ -215,6 +279,11 @@
 % - De parameters voor zo'n gepersonaliseerd model kunnen uit het versnelling-snelheidsprofiel
 %   van \citet{morin2021individual} komen: A0 en S0 per speler i.p.v. één vmax en reactietijd
 %   voor iedereen. Een duelmismatch = verschil in AS-profiel tussen aanvaller en verdediger.
+% - \citet{wu2023new} (manuscript, enkel abstract): pitch control uit de tijd die bal en spelers
+%   nodig hebben om een plek te bereiken, met huidige snelheid, versnelling en maximale snelheid,
+%   en expliciet met parameters voor spelerspecifieke maximale snelheid en versnelling; de ploeg
+%   met controle was in 91% van 5887 passes de ontvanger. Rechtstreeks bruikbaar om fysieke
+%   profielen in een duelmodel te stoppen (OV1 -> OV2).
 % - \citet{dick2022receive} (58 Bundesligawedstrijden, 38.851 passes): 'Availability' = kans dat
 %   een pass een ploegmaat bereikt zonder onderschept te worden, uit een geleerd balmodel en een
 %   bewegingsmodel (graph recurrent mixture density network) dat per verdediger de kans op
@@ -402,6 +471,13 @@
 %   systemische cognitieve biases die bepalen welke spelers ontwikkelingskansen krijgen.
 %   Relevant als context voor Lit. 2.6 en de ethische reflectie; bij grondiger lezen ook
 %   bruikbaar voor Lit. 2.1 (inconsistente fysieke predictoren) en OV2 (compensatiefenomeen).
+%
+% Selectiepsychologie:
+% - \citet{denhartigh2018selection} (review, enkel abstract): selectie in de sport berust meestal
+%   op een totaalindruk (klinisch oordeel), terwijl vaste beslisregels (actuarieel) vaak beter
+%   voorspellen; gedrag observeren in de echte sportcontext ('samples') voorspelt mogelijk beter
+%   dan losse tests ('signs'). Argument voor profielen uit wedstrijddata en een vaste combinatie
+%   van metrieken (cf. peringa2025uniform, bergkamp2019methodological).
 %
 % Cognitieve biases:
 % - \citet{mann2025framework} (enkel abstract): 38 biases die talentoordelen kunnen beïnvloeden,
