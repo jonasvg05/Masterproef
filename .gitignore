@@ -2,3 +2,7 @@ Logboek/export/
 
 # Office-lockbestanden
 ~$*
+
+# Python virtual environments
+.venv/
+__pycache__/
